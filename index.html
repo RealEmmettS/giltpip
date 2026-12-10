@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" class="reading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && new URLSearchParams(location.search).get("reducedMotion") !== "1") {
+      document.documentElement.className = "cinema";
+    }
+  </script>
+  <meta name="theme-color" content="#185476">
+  <meta name="description" content="Giltpip is a software and search studio with a stake in the growth it creates.">
+  <title>Giltpip Studio — Built to bear fruit.</title>
+  <link rel="icon" href="assets/pip.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/art/monument-s.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=a0aa0b20a0c3">
+  <script src="assets/rigs.js?v=7996091eb04e" defer></script>
+  <script src="assets/puppet-parts.js?v=5e4311182084" defer></script>
+  <script src="puppets.js?v=5c90e547ebef" defer></script>
+  <script src="solid-fruit.js?v=f7de467e0bed" defer></script>
+  <script src="cover.js?v=1a87842e8438" defer></script>
+  <script src="app.js?v=e9c672403b6b" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pear-mark" viewBox="0 0 36 46">
+      <path d="M17.7 13.3c-5.5-.4-6 6.1-8.6 10.3C6.3 28.1 2.9 31.2 4.5 37c1.5 5.4 6.4 7 13.3 7 7.8 0 13.3-2.9 13.7-9.2.4-5.2-3.6-8.6-5.6-12.2-2.4-4.4-2.9-9.8-8.2-9.3Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M17.2 14.5c.3-4 1.5-8.6 5.4-12.1m-3.4 8.3C12 11 9.6 7.5 8.4 3.6c6.2.2 10.1 2.5 10.8 7.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#questions">Skip to questions</a>
+  <header class="mast">
+    <a class="brand" href="#top" aria-label="Giltpip home"><svg aria-hidden="true"><use href="#pear-mark"/></svg></a>
+    <span class="mast-name" aria-hidden="true">Giltpip<span>.</span></span>
+    <a class="key top-apply" href="#apply"><span>Apply</span><span class="arrow" aria-hidden="true">↗</span></a>
+  </header>
+  <div class="edge">
+    <button class="menu-toggle" aria-label="Open chapter menu" aria-expanded="false" aria-controls="chapter-menu"><span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <nav class="rail" aria-label="Chapters">
+      <a href="#model"><span>The model</span></a><a href="#work"><span>The work</span></a><a href="#terms"><span>The terms</span></a><a href="#questions"><span>Questions</span></a>
+    </nav>
+  </div>
+  <dialog id="chapter-menu" aria-label="Chapter menu">
+    <button class="menu-close" aria-label="Close chapter menu">×</button>
+    <nav aria-label="Choose a chapter">
+      <a href="#model"><small>Chapter I</small>The model</a>
+      <a href="#work"><small>Chapter II</small>The work</a>
+      <a href="#terms"><small>Chapter III</small>The terms</a>
+      <a href="#questions"><small>Chapter IV</small>Questions</a>
+    </nav>
+  </dialog>
+  <main id="journey">
+    <section class="scene cover sky show current" id="top" aria-labelledby="hero-title">
+      <img class="art cover-cloud" src="assets/art/cloud-s.webp" alt="">
+      <div class="art monument" aria-hidden="true">
+        <img class="monument-still" src="assets/art/monument-s.webp" fetchpriority="high" alt="">
+        <div class="monument-rig"><img class="monument-ground" data-part-src="assets/art/monument-ground-s.webp"
+          data-part-srcset="assets/art/monument-ground-s.webp 591w, assets/art/monument-ground-m.webp 869w, assets/art/monument-ground.webp 1356w, assets/art/monument-ground-xl.webp 2671w"
+          sizes="(max-width:720px) 45svh, 95svh" loading="lazy" alt=""></div>
+      </div>
+      <div class="hero-copy">
+        <h1 id="hero-title">Built to bear <em>fruit.</em></h1>
+        <p class="deck">A software and search studio<br>with a stake in what grows.</p>
+        <a class="key hero-key" href="#apply"><span>Request a partnership</span><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="caption cover-caption"><span class="tag">Our practice</span><p>We build the tools, bring the right people to them, and earn a share of the growth we create together.</p></div>
+      <a class="continue" href="#model" aria-label="Continue to The model"><span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="scene grove" id="model" aria-labelledby="graft-heading">
+      <img class="art orchard full" data-art="orchard" src="assets/art/orchard-s.webp" loading="lazy" alt="">
+      <div class="art graft registered" aria-hidden="true">
+        <img class="rig-part branch" src="assets/art/binding-0-s.webp" data-art="binding-0" loading="lazy" alt="">
+        <img class="rig-part steady-hand" src="assets/art/binding-2-s.webp" data-art="binding-2" loading="lazy" alt="">
+        <img class="rig-part tying-hand" src="assets/art/binding-1-s.webp" data-art="binding-1" loading="lazy" alt="">
+      </div>
+      <div class="model-copy"><h2 id="graft-heading">Make it work.</h2></div>
+      <div class="caption"><span class="tag">Custom software</span><p>From the first graft, we shape the product around the people who will use it.</p></div>
+    </section>
+    <section class="scene grove" id="harvest" aria-labelledby="harvest-heading">
+      <img class="art orchard full" data-art="orchard" src="assets/art/orchard-s.webp" loading="lazy" alt="">
+      <svg class="art bearing-bough" viewBox="0 0 707 1770" aria-hidden="true" focusable="false">
+        <g class="bearing-spur"><image data-src="assets/art/harvest-spur.webp" x="135.5" y="-731.7" width="740" height="1030"/></g>
+      </svg>
+      <div class="art picking registered" aria-hidden="true"><div class="grip-carrier">
+        <div class="picking-arm">
+          <img class="picking-sleeve" src="assets/art/harvest-sleeve-extension.webp" loading="lazy" alt="">
+          <img class="rig-part palm" src="assets/art/grip-palm-s.webp" data-art="grip-palm" loading="lazy" alt="">
+        </div>
+        <img class="rig-part picked-fruit" src="assets/art/plucking-0-s.webp" data-art="plucking-0" loading="lazy" alt="">
+        <div class="grip-fingers"><img class="grip-tip" src="assets/art/grip-tip.webp" loading="lazy" alt=""><img class="grip-thumb" src="assets/art/grip-thumb.webp" loading="lazy" alt=""></div>
+      </div></div>
+      <img class="art near-leaves" src="assets/art/near-leaves.webp" loading="lazy" alt="">
+      <div class="model-copy"><h2 id="harvest-heading">Bring it to light.</h2></div>
+      <div class="caption"><span class="tag">Organic search</span><p>We help the right people find you at the moment they need what you make.</p></div>
+    </section>
+    <section class="scene split paper" id="share" aria-labelledby="share-heading">
+      <div class="split-paper" aria-hidden="true"></div>
+      <div class="handoff-stage" aria-hidden="true" hidden>
+      <svg class="transfer-rig" aria-hidden="true">
+        <g class="hand-palm palm-left">
+          <image class="handoff-sleeve" data-src="assets/art/handoff-left-sleeve.webp" x="-454.464" y="41.579" width="461.161" height="343.812"/>
+          <image class="whole-hand" data-src="assets/art/handoff-left-whole.webp" width="300" height="338"/>
+          <image class="hand-pad" data-src="assets/art/handoff-left-pad.webp" width="300" height="338" visibility="hidden"/>
+        </g>
+        <g class="hand-palm palm-right">
+          <image class="handoff-sleeve" data-src="assets/art/handoff-right-sleeve.webp" x="-441.964" y="10.730" width="448.661" height="366.614"/>
+          <image class="whole-hand" data-src="assets/art/handoff-right-whole.webp" width="300" height="338"/>
+          <image class="hand-pad" data-src="assets/art/handoff-right-pad.webp" width="300" height="338" visibility="hidden"/>
+        </g>
+        <image class="carried-pear" preserveAspectRatio="none"/>
+        <g class="handoff-whole-fruit" visibility="hidden"><image data-src="assets/art/harvest-rind.webp" x="-58.74" y="-118.98" width="115.3" height="190.02"/></g>
+        <g class="hand-fruit fruit-left"><image data-src="assets/art/hand-left-flesh.webp" width="300" height="338"/></g>
+        <g class="hand-fruit fruit-right"><image data-src="assets/art/hand-right-flesh.webp" width="300" height="338"/></g>
+      </svg>
+      <div class="hand-solids" aria-hidden="true"></div>
+      <svg class="transfer-front" aria-hidden="true">
+        <g class="hand-wrist wrist-left" visibility="hidden"><g class="thumb-joint">
+          <image data-src="assets/art/handoff-left-thumb-base.webp" width="300" height="338"/>
+          <g class="thumb-tip"><image data-src="assets/art/handoff-left-thumb-tip.webp" width="300" height="338"/></g>
+        </g></g>
+        <g class="hand-wrist wrist-right" visibility="hidden"><g class="thumb-joint">
+          <image data-src="assets/art/handoff-right-thumb-base.webp" width="300" height="338"/>
+          <g class="thumb-tip"><image data-src="assets/art/handoff-right-thumb-tip.webp" width="300" height="338"/></g>
+        </g></g>
+        <g class="falling-leaf"><image data-src="assets/art/harvest-leaf.webp" x="-65.66" y="-3.36" width="65.66" height="50.93"/></g>
+      </svg>
+      </div>
+      <img class="art half half-left" src="assets/art/split-left-s.webp" loading="lazy" alt="">
+      <img class="art half half-right" src="assets/art/split-right-s.webp" loading="lazy" alt="">
+      <div class="germination" aria-hidden="true"><img class="art seedling" src="assets/art/seedling-s.webp" data-art="seedling" loading="lazy" alt=""><img class="art pip" src="assets/puppets/sprout-seed.webp" loading="lazy" alt=""></div>
+      <label class="pull-pear"><span>Pull the pear apart</span><input type="range" min="0" max="100" value="0" aria-label="Pull the pear apart"></label>
+      <div class="model-copy"><h2 id="share-heading">Share the harvest.</h2></div>
+      <div class="caption"><span class="tag">Revenue share</span><p>We put our time and money into the work. When it pays off, we share in the return.</p></div>
+    </section>
+    <section class="scene work sky" id="work" aria-label="The work">
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
+        <clipPath id="workshop-leaf-window" clipPathUnits="userSpaceOnUse"><path id="workshop-leaf-blade"
+          d="M24 120 C25 109 19 101 22 88 C24 72 31 49 46 34 C59 19 73 12 91 10 C109 8 125 12 149 3 C142 14 138 23 135 35 C133 52 126 69 115 82 C104 94 94 95 84 99 C78 104 74 111 62 113 C48 116 35 114 24 120 Z"/></clipPath>
+      </defs></svg>
+      <div class="work-camera" aria-hidden="true">
+      <div class="scaffold-window">
+        <div class="art scaffold">
+          <img class="scaffold-print" data-art="scaffold" src="assets/art/scaffold-s.webp" loading="lazy" alt="">
+          <div class="architect" aria-hidden="true">
+            <img class="architect-ground" src="assets/art/architect-ground.webp" alt="" loading="lazy">
+            <div class="architect-paper"><img src="assets/puppets/architect-registered-sheet.webp" alt="" loading="lazy"></div>
+            <div class="architect-upper"><img src="assets/art/architect-upper.webp" alt="" loading="lazy"></div>
+            <div class="architect-lower"><img src="assets/puppets/architect-elbow-upper.webp" alt="" loading="lazy"><div class="architect-elbow"><img src="assets/puppets/architect-elbow-fore.webp" alt="" loading="lazy"></div></div>
+          </div>
+          <svg class="gilding-print" viewBox="0 0 1300 1950" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <image data-src="assets/puppets/gild-gilder.webp" x="788.84" y="488.492" width="190.41" height="293.548" data-window="0.16 0.49"/>
+            <image data-src="assets/puppets/gild-mallet.webp" x="695.902" y="872.711" width="139.407" height="241.412" data-window="0.4 0.7"/>
+            <image data-src="assets/puppets/gild-strike.webp" x="694.769" y="530.427" width="112.206" height="78.204" data-window="0 0.23"/>
+            <image data-src="assets/puppets/gild-neck.webp" x="659.634" y="418.221" width="177.942" height="174.542" data-window="0.075 0.315"/>
+            <image data-src="assets/puppets/gild-shoulder.webp" x="592.764" y="414.821" width="120.139" height="236.879" data-window="0.15 0.42"/>
+            <image data-src="assets/puppets/gild-leaf.webp" x="274.281" y="128.073" width="510.026" height="442.023" data-window="0.21 0.53"/>
+            <image data-src="assets/puppets/gild-left-neck.webp" x="429.555" y="477.158" width="182.476" height="236.879" data-window="0.25 0.51"/>
+            <image data-src="assets/puppets/gild-throat.webp" x="609.765" y="575.763" width="318.483" height="216.478" data-window="0.19 0.48"/>
+            <image data-src="assets/puppets/gild-left-flank.webp" x="342.284" y="609.765" width="360.418" height="265.214" data-window="0.32 0.62"/>
+            <image data-src="assets/puppets/gild-boss.webp" x="284.481" y="742.371" width="750.305" height="244.813" data-window="0.4 0.7"/>
+            <image data-src="assets/puppets/gild-belly.webp" x="225.545" y="839.843" width="853.444" height="386.486" data-window="0.46 0.78"/>
+            <image data-src="assets/puppets/gild-base.webp" x="230.078" y="1106.19" width="816.042" height="341.151" data-window="0.55 0.84"/>
+            <image data-src="assets/puppets/gild-scaffold.webp" x="0" y="490.759" width="1300" height="1458.675" data-window="0.55 1"/>
+          </svg>
+          <div class="hoist" aria-hidden="true">
+            <i class="hoist-line"></i>
+            <div class="hoist-wheel">
+              <img class="wheel-rotor" src="assets/puppets/hoist-rim.webp" loading="lazy" alt="">
+              <img src="assets/puppets/hoist-pin.webp" loading="lazy" alt="">
+            </div>
+            <img class="hoist-load" src="assets/art/load-s.webp" data-art="load" loading="lazy" alt="">
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="work-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b><span>0%</span></div>
+      <div class="work-notes">
+        <article><span class="tag">Search strategy</span><h2>Begin where people look.</h2><p>Search tells us what people need. We use those questions to decide what deserves to be built.</p></article>
+        <article><span class="tag">Editorial &amp; outreach</span><h2>Give people a reason to link.</h2><p>A good tool, a clear answer, an original piece of research. We make things worth finding and sharing.</p></article>
+        <article><span class="tag">Product engineering</span><h2>Build the whole thing.</h2><p>From storefronts to booking systems, the same team designs, writes, and maintains the software doing the selling.</p></article>
+      </div>
+    </section>
+    <section class="scene terms paper" id="terms" aria-labelledby="terms-heading">
+      <div class="paper-field" aria-hidden="true"></div>
+      <div class="folio">
+      <img class="art drawing" data-art="plan" src="assets/art/plan-s.webp" loading="lazy" alt="Overhead architectural study of the gilded pear and its scaffolding">
+      <div class="sheet-elevation" aria-hidden="true">
+        <img class="model-margin" src="assets/art/model-margin.webp" alt="" loading="lazy">
+        <div class="model-platform"><img src="assets/art/model-bed.webp" alt="" loading="lazy"></div>
+        <canvas class="projected-bed" width="768" height="768"></canvas>
+        <svg class="model-figures" viewBox="0 0 400 400">
+          <defs><clipPath id="pear-profile"><path d="M0 -158 C24 -158 25 -131 34 -111 C44 -90 65 -72 66 -50 C71 -20 42 1 0 0 C-43 0 -67 -19 -66 -52 C-66 -78 -44 -99 -35 -119 C-26 -143 -23 -158 0 -158Z"/></clipPath></defs>
+          <ellipse class="model-shadow" cx="0" cy="0" rx="55" ry="46" fill="#554326"/>
+          <g class="model-body"><g clip-path="url(#pear-profile)">
+            <image data-src="assets/art/model-pear.webp" x="-68" y="-158" width="136" height="158" preserveAspectRatio="none"/>
+          </g></g>
+        </svg>
+        <div class="model-solids" aria-hidden="true"></div>
+        <svg class="model-figures" viewBox="0 0 400 400">
+          <g class="model-crown"><g class="model-stem"><image data-src="assets/art/model-stem.webp" x="-7" y="-34" width="30" height="39" preserveAspectRatio="none"/></g><g class="model-leaf"><image data-src="assets/art/model-leaf.webp" x="-70" y="-21" width="73" height="49" preserveAspectRatio="none"/></g></g>
+          <g class="model-surveyor"><image data-src="assets/art/model-surveyor.webp" x="-17" y="-71" width="38" height="72" preserveAspectRatio="none"/></g>
+          <g class="model-mason"><image data-src="assets/art/model-mason.webp" x="-13" y="-44" width="26" height="45" preserveAspectRatio="none"/></g>
+        </svg>
+      </div>
+      <img class="pencil-study" src="assets/puppets/architect-registered-study.webp" loading="lazy" alt="">
+      </div>
+      <label class="tilt-study">Tilt the study <input type="range" min="0" max="100" value="100" aria-label="Tilt the architectural study" aria-valuetext="Overhead view"></label>
+      <div class="terms-copy"><h2 id="terms-heading">A stake in <br>what grows.</h2><p class="deck">We cover the build, the search work, and the time it takes to get traction.</p><div class="disclosure"><span class="tag">The agreement</span><p>We agree on a baseline before we begin. Our share comes from new revenue above it. The product and the work belong to you.</p></div></div>
+    </section>
+    <section class="scene prune sky" id="fit" aria-labelledby="fit-heading">
+      <div class="art pruning registered" aria-hidden="true"><img class="rig-part topiary" data-art="snip-0" src="assets/art/snip-0-s.webp" loading="lazy" alt=""><img class="rig-part pruner" data-art="snip-1" src="assets/art/snip-1-s.webp" loading="lazy" alt=""></div>
+      <div class="terms-copy"><h2 id="fit-heading">Room to grow.</h2><p class="deck">The best fit is a business with customers, a good product, and a market still to reach.</p><div class="disclosure"><span class="tag">The fit</span><p>We take on a few partners at a time. On the first call we look at demand, margins, and the work it would take to grow together.</p></div></div>
+    </section>
+    <section class="scene questions sky" id="questions" aria-labelledby="faq-heading">
+      <img class="art canopy canopy-left" data-art="canopy-left" src="assets/art/canopy-left-s.webp" loading="lazy" alt="">
+      <img class="art canopy canopy-right" data-art="canopy-right" src="assets/art/canopy-right-s.webp" loading="lazy" alt="">
+      <h2 id="faq-heading">Before we <em>begin.</em></h2>
+      <svg class="leader" aria-hidden="true"></svg>
+      <div class="faq-cards">
+        <article><small>01 / 05</small><h3>What does it cost to start?</h3><p>We fund the initial work. Our return comes from the additional revenue the partnership produces.</p></article>
+        <article><small>02 / 05</small><h3>How is the share agreed?</h3><p>We look at the opportunity, the investment, and the risk together. The percentage is written down before work begins.</p></article>
+        <article><small>03 / 05</small><h3>Who owns the software?</h3><p>You do. Your team keeps the code, content, and accounts we create during the partnership.</p></article>
+        <article><small>04 / 05</small><h3>How do we measure growth?</h3><p>We establish your starting numbers and connect search, orders, or bookings to a dashboard we can both inspect.</p></article>
+        <article><small>05 / 05</small><h3>When do we see results?</h3><p>Useful software can ship in weeks. Search grows over months. We review the numbers together as the work matures.</p></article>
+      </div>
+      <div class="faq-controls"><button type="button" aria-label="Previous question">←</button><output aria-live="off">01 / 05</output><button type="button" aria-label="Next question">→</button></div>
+      <img class="art passage-cloud" src="assets/art/cloud-close.webp" loading="lazy" alt="">
+    </section>
+    <section class="scene application sky" id="apply" aria-labelledby="apply-heading">
+      <img class="art arriving-cloud" src="assets/art/cloud-close.webp" loading="lazy" alt="">
+      <div class="observatory" aria-hidden="true">
+        <svg class="sky-chart" viewBox="0 0 240 240" fill="none">
+          <defs><path id="chart-star" d="M0-4 1-1 4 0 1 1 0 4 -1 1 -4 0 -1-1Z" fill="currentColor"/></defs>
+          <g class="chart-rings" stroke="currentColor"><circle cx="120" cy="120" r="107"/><circle cx="120" cy="120" r="101" stroke-width="3" stroke-dasharray=".65 4.64"/><circle cx="120" cy="120" r="95"/>
+            <ellipse cx="120" cy="120" rx="95" ry="41" transform="rotate(-29 120 120)"/>
+            <path d="M28 142Q109 59 208 85M77 34Q143 113 160 205M39 174Q111 116 209 103" stroke-dasharray="1 3"/>
+            <path d="M120 7v13m0 200v13M7 120h13m200 0h13"/>
+          </g>
+          <g class="chart-pear" stroke="currentColor" stroke-linejoin="round" pathLength="1">
+            <path pathLength="1" d="M122 79 134 88 139 108 153 131 158 151 149 166 129 174 107 171 90 160 85 143 93 122 104 105 111 86Z M122 79 125 66 135 52 M124 71 108 69 97 59 115 59Z"/>
+          </g>
+          <g class="chart-lights"><use href="#chart-star" x="122" y="79"/><use href="#chart-star" x="135" y="52"/><use href="#chart-star" x="97" y="59"/><use href="#chart-star" x="139" y="108"/><use href="#chart-star" x="158" y="151"/><use href="#chart-star" x="129" y="174"/><use href="#chart-star" x="90" y="160"/><use href="#chart-star" x="93" y="122"/></g>
+          <g fill="currentColor" opacity=".8"><circle cx="57" cy="87" r="1.2"/><circle cx="72" cy="111" r=".9"/><circle cx="168" cy="76" r="1.4"/><circle cx="178" cy="105" r=".9"/><circle cx="69" cy="155" r=".9"/><circle cx="110" cy="194" r="1.1"/><circle cx="179" cy="153" r="1"/><circle cx="66" cy="65" r=".7"/></g>
+        </svg>
+        <img class="art astronomer" data-art="astronomer" src="assets/art/astronomer-s.webp" loading="lazy" alt="">
+      </div>
+      <div class="application-layout">
+      <div class="apply-copy"><span class="tag">The application</span><h2 id="apply-heading">What would you<br> like to <em>grow?</em></h2><p>Tell us what you make and where you see room for a partnership.</p></div>
+      <form id="inquiry" method="dialog">
+        <div class="letterhead" aria-hidden="true"><i></i><svg viewBox="0 0 36 46"><use href="#pear-mark"/></svg><i></i></div>
+        <div class="form-fields"><label>Your name<input autocomplete="name" name="name" required maxlength="120"></label><label>Work email<input type="email" autocomplete="email" name="email" required maxlength="254"></label></div>
+        <label>What do you want to grow?<textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+        <button class="key" type="submit" disabled><span>Complete application</span><span class="arrow" aria-hidden="true">↗</span></button>
+        <noscript><p>Enable JavaScript to try the local application.</p></noscript>
+        <p class="form-hint">Local demo. Your details stay in this browser.</p>
+        <p class="receipt" role="status" tabindex="-1" hidden>Demo complete. Your application stayed in this browser.</p>
+      </form></div>
+    </section>
+    <footer class="scene finale sky" id="end" aria-label="Giltpip studio">
+      <img class="art final-cloud" src="assets/art/cloud-s.webp" loading="lazy" alt="">
+      <div class="art sapling registered" aria-hidden="true"><img class="rig-part tree-base" data-art="ripen-0" src="assets/art/ripen-0-s.webp" loading="lazy" alt=""><div class="fruit-cluster"></div></div>
+      <img class="art gardener gardener-left" data-art="tenders-left" src="assets/art/tenders-left-s.webp" loading="lazy" alt="">
+      <img class="art gardener gardener-right" data-art="tenders-right" src="assets/art/tenders-right-s.webp" loading="lazy" alt="">
+      <canvas class="water" aria-hidden="true"></canvas>
+      <div class="end-frame"><h2>Giltpip<span>.</span></h2><p>A studio with a stake<br>in what grows.</p><div class="end-links"><a href="#apply">Partnerships ↗</a><a href="#top">Back to top ↑</a></div></div>
+    </footer>
+  </main>
+</body>
+</html>
