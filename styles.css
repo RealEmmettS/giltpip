@@ -21,11 +21,8 @@ button,a,input,textarea{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid currentColor;outline-offset:5px}
 [hidden]{display:none!important}
 .symbols{position:absolute;width:0;height:0;overflow:hidden}
-.skip{position:fixed;left:12px;top:-80px;background:#161d22;padding:12px;z-index:100}
-.skip:focus{top:10px}
 .mast,.edge{position:fixed;z-index:20;color:var(--rail-ink)}
 .mast{inset:0 0 auto;height:var(--head);display:flex;align-items:center;pointer-events:none;border-bottom:1px solid var(--rule)}
-.mast a,.edge a,.edge button{pointer-events:auto}
 .brand{width:var(--rail);height:100%;display:grid;place-items:center}
 .brand svg{height:clamp(28px,3.6vh,37px);width:auto;aspect-ratio:36/46}
 .mast-name{font:normal clamp(24px,1.85vw,34px)/1 var(--serif);letter-spacing:-.045em;margin-inline-start:var(--gutter)}
@@ -33,33 +30,14 @@ button,a,input,textarea{-webkit-tap-highlight-color:transparent}
 .key{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;width:max-content;max-width:100%;padding:5px 5px 5px 14px;border:1px solid #272625;border-radius:4px;background:#141615;color:var(--ivory);font:600 11px/1 var(--mono);letter-spacing:.105em;text-transform:uppercase;white-space:nowrap;transition:background .19s,color .19s}
 .key:hover{background:var(--ivory);color:#192027}
 .arrow{display:grid;place-items:center;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 45%,transparent);border-radius:2px;width:24px;height:23px;font:15px/1 var(--sans);letter-spacing:0}
-.top-apply{margin-left:auto;margin-right:var(--gutter);gap:12px}
-.top-apply .arrow{width:20px;height:20px}
 .edge{top:var(--head);bottom:0;left:0;width:var(--rail);border-right:1px solid var(--rule);pointer-events:none}
 .mast::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--rail) - 1px);border-right:1px solid var(--rule)}
-.menu-toggle,.menu-close{background:none;border:0;display:grid;place-items:center;color:inherit}
-.menu-toggle{width:100%;height:var(--rail)}
-.menu-glyph{display:grid;grid-template-columns:repeat(2,4px);gap:3px;transition:transform .2s}
-.menu-glyph i{width:4px;height:4px;background:currentColor}
-.menu-toggle:hover .menu-glyph{transform:rotate(90deg)}
-.rail{position:absolute;top:calc(var(--rail)*.48);left:100%;display:grid;gap:1px}
-.rail a{width:30px;height:29px;position:relative;display:flex;align-items:center;white-space:nowrap}
-.rail a:before{content:"";width:8px;height:1px;background:currentColor;opacity:.45;transition:width .22s}
-.rail span{margin-left:9px;opacity:0;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.rail a[aria-current],.rail a:hover,.rail a:focus-visible{width:auto}
-.rail a[aria-current]:before,.rail a:hover:before,.rail a:focus-visible:before{width:20px;opacity:1}
-.rail a[aria-current] span,.rail a:hover span,.rail a:focus-visible span{opacity:1}
-.rail:hover a[aria-current]:not(:hover) span{opacity:0}
-body.menu-open{overflow:hidden}
-dialog{width:100%;max-width:none;height:100dvh;max-height:none;inset:0;margin:0;border:0;background:rgba(12,48,77,.78);color:var(--ivory);backdrop-filter:blur(18px);padding:0}
-dialog::backdrop{background:rgba(10,32,49,.2)}
-dialog[open]{display:grid;place-items:center}
-.menu-close{position:absolute;top:var(--head);left:0;width:var(--rail);height:var(--rail);font:300 32px/1 var(--sans)}
-dialog nav{width:min(79vw,500px)}
-dialog nav a{display:flex;flex-direction:column;align-items:center;gap:9px;border-bottom:1px solid #ffffff45;padding:clamp(12px,2.7svh,31px) 0;font:400 clamp(44px,6.7svh,85px)/1 var(--serif);letter-spacing:-.035em}
-dialog nav a:last-child{border:0}
-dialog small,.tag,.faq-cards small,.faq-controls,.end-links,.work-meter span{font:600 10px/1.15 var(--mono);letter-spacing:.09em;text-transform:uppercase}
-dialog nav a:hover{color:#f3d08b}
+.rail{position:absolute;top:calc(var(--rail)*.48);left:100%;display:grid;justify-items:start;gap:1px;list-style:none;margin:0;padding:0}
+.rail li{height:29px;display:flex;align-items:center;white-space:nowrap}
+.rail li::before{content:"";width:8px;height:1px;background:currentColor;opacity:.45;transition:width .22s}
+.rail li.current::before{width:20px;opacity:1}
+.rail span{display:none;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tag,.faq-cards small,.faq-controls,.work-meter span{font:600 10px/1.15 var(--mono);letter-spacing:.09em;text-transform:uppercase}
 .scene{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;color:var(--ivory)}
 .cinema #journey{height:5350vh}
 .cinema .scene{position:fixed;inset:1200vh 0 auto;min-height:0;height:100dvh;visibility:hidden;pointer-events:none;mask-repeat:no-repeat}
@@ -75,10 +53,9 @@ dialog nav a:hover{color:#f3d08b}
   .cover .cover-caption{border-color:transparent}
 }
 .cover-caption p,.work-notes p,.apply-copy p{font-weight:400;line-height:1.42}
-.rail a[aria-current] span,.rail a:focus-visible span,.rail a:hover span{padding:4px 6px;background:#184360;color:#faf8ee;border-radius:2px}
 @media(min-width:721px){
-  .rail a:is([aria-current],:hover,:focus-visible){align-self:center;height:18px;margin-block:5.5px;background:#184360;color:#faf8ee;border-radius:0 2px 2px 0}
-  .rail a:is([aria-current],:hover,:focus-visible) span{margin-left:3px;background:transparent}
+  .rail li.current{height:18px;margin-block:5.5px;background:#184360;color:#faf8ee;border-radius:0 2px 2px 0}
+  .rail li.current span{display:inline;padding:4px 6px;margin-left:3px}
 }
 .paper{background:#eae3d2 url(assets/art/paper.webp) repeat;color:#28241c}
 .art{position:absolute;display:block;user-select:none;pointer-events:none;max-width:none}
@@ -126,15 +103,13 @@ span.puppet-stage>.puppet-picture,span.puppet-stage>.puppet-poster{position:abso
 .hero-copy h1{font-size:clamp(64px,min(7.55vw,13.8svh),155px);line-height:.97;letter-spacing:-.045em;white-space:nowrap}
 .deck{font-size:clamp(24px,min(2.35vw,4.7svh),45px);line-height:1.04;letter-spacing:-.024em}
 .hero-copy .deck{margin-top:clamp(15px,2.6svh,32px)}
-.hero-key{margin-top:clamp(22px,5.2svh,60px)}
+
 .caption{top:var(--caption);left:0;right:0;padding:clamp(20px,3.3svh,42px) var(--gutter) 0 var(--in);border-top:1px solid rgba(250,248,238,.42);display:grid;grid-template-columns:clamp(120px,13.4vw,260px) minmax(0,clamp(270px,27vw,500px));align-items:start;gap:12px}
 .caption::before,.end-frame::before,.end-frame::after{content:"";background:currentColor;position:absolute;width:13px;height:13px;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
 .caption::before{left:calc(var(--rail) - 7px);top:-7px}
 .tag{width:max-content;max-width:100%;padding:5px 8px;border-radius:2px;display:inline-block;background:rgba(242,248,250,.13);font-size:10px}
 .caption p,.disclosure p,.work-notes p,.apply-copy p,.faq-cards p{font:500 clamp(15px,1.15vw,22px)/1.33 var(--sans);letter-spacing:-.035em;text-wrap:pretty}
-.continue{position:absolute;left:0;bottom:0;width:var(--rail);height:68px;display:grid;place-items:center;font-size:19px;z-index:5}
-.continue:hover span{transform:translateY(4px)}
-.continue span{transition:transform .22s}
+.scroll-cue{position:absolute;left:0;bottom:0;width:var(--rail);height:68px;display:grid;place-items:center;font-size:19px;z-index:5}
 .grove{background:#243322}
 .model-copy{left:var(--in);bottom:calc(100% - var(--caption) + 5.5svh)}
 .model-copy h2,.terms-copy h2,.apply-copy h2{font-size:clamp(52px,min(6.6vw,12svh),126px);line-height:.99;letter-spacing:-.045em}
@@ -160,9 +135,7 @@ span.puppet-stage>.puppet-picture,span.puppet-stage>.puppet-poster{position:abso
 .pull-pear input{width:140px}
 .passage-cloud,.arriving-cloud{top:17%;left:12%;width:80%;z-index:8;visibility:hidden}
 .reading .pull-pear,.reading .passage-cloud,.reading .arriving-cloud{display:none}
-@keyframes chapter-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-dialog[open] nav a{animation:chapter-arrive .26s ease-out backwards}
-dialog nav a:nth-child(2){animation-delay:35ms}dialog nav a:nth-child(3){animation-delay:70ms}dialog nav a:nth-child(4){animation-delay:105ms}
+
 .graft .tying-hand,.graft .steady-hand{transform-origin:100% 58%}
 .graft .branch{transform-origin:24% 44%}
 .picking .picked-fruit{transform-origin:46% 26%}
@@ -272,22 +245,19 @@ dialog nav a:nth-child(2){animation-delay:35ms}dialog nav a:nth-child(3){animati
 .end-frame::before{left:-7px;top:-7px}.end-frame::after{right:-7px;bottom:-7px}
 .end-frame h2{font:400 clamp(72px,9.8vw,205px)/.95 var(--serif);letter-spacing:-.065em;margin-top:8%}
 .end-frame p{margin-top:13%;font:400 clamp(23px,2.1vw,43px)/1.06 var(--serif);letter-spacing:-.02em;background:#184e7196;padding:4px 10px}
-.end-links{margin-top:auto;padding:14px;display:flex;justify-content:space-between;gap:12px;width:100%;font-size:10px}
-.end-links a{background:#16496a;padding:6px 8px}
-.end-links a:hover,.end-links a:focus-visible{text-decoration:underline}
+
 @media(max-width:720px){
   :root{--rail:43px;--head:57px;--gutter:16px;--caption:76%}
   .cinema #journey{height:7300vh}
-  .mast-name{font-size:25px}.brand svg{height:26px}.top-apply{margin-right:14px}
-  .rail{top:46px}.rail a{height:24px}.rail a:before{width:5px}.rail span{display:none}.rail a[aria-current]:before{width:11px}
-  .menu-toggle{height:49px}.menu-glyph{grid-template-columns:repeat(2,3px);gap:3px}.menu-glyph i{width:3px;height:3px}
+  .mast-name{font-size:25px}.brand svg{height:26px}
+  .rail{top:46px}.rail li{height:24px}.rail li::before{width:5px}.rail li.current::before{width:11px}
   .hero-copy{top:15%;left:var(--in);right:4%}.hero-copy h1{font-size:clamp(51px,11.6vw,83px);white-space:normal;line-height:.99}
   .hero-copy .deck{font-size:clamp(19px,4.6vw,26px);margin-top:10px}
-  .hero-key{margin-top:18px}.key{font-size:10px;gap:11px}.hero-key .arrow{height:19px;width:20px}
+  .key{font-size:10px;gap:11px}
   .monument{right:-4%;bottom:12%;height:54%;z-index:1}.cover-cloud{top:36%;width:26%}
   .cover-caption{background:#155475ef}.caption{grid-template-columns:1fr;gap:9px;padding:15px 18px 10px var(--in);bottom:0;align-content:start;top:auto;min-height:17%}
   .caption p,.disclosure p,.apply-copy p,.work-notes p{font-size:15px;line-height:1.3}.tag{font-size:9px;padding:4px 6px}
-  .continue{height:48px}.model-copy,.split .model-copy{bottom:21%;right:12px}.model-copy h2,.terms-copy h2{font-size:clamp(43px,11.5vw,72px)}
+  .scroll-cue{height:48px}.model-copy,.split .model-copy{bottom:21%;right:12px}.model-copy h2,.terms-copy h2{font-size:clamp(43px,11.5vw,72px)}
   .graft{width:133%;top:23%;right:-12%}.picking,.bearing-bough{height:67%;left:34%;bottom:18%}
   .near-leaves{height:74%;left:-39%;top:0}
   .half{width:67%;height:52%;top:19%;object-fit:contain}.half-left{left:-16%}.half-right{right:-16%}
@@ -303,10 +273,10 @@ dialog nav a:nth-child(2){animation-delay:35ms}dialog nav a:nth-child(3){animati
   .faq-cards article{top:42%;left:calc(50% + 12px);width:min(70vw,320px);margin-left:max(-35vw,-160px);min-height:25%;padding:16px;gap:12px}.faq-cards h3{font-size:29px}.faq-cards p{font-size:15px}
   .faq-controls{bottom:14%;left:calc(50% + 12px)}
   .sapling{height:58%;bottom:10%}.gardener{height:42%;bottom:-2%}.gardener-left{left:auto;right:58%;height:54%}.gardener-right{right:auto;left:calc(50% + 7svh);height:55%}.final-cloud{width:46%;left:29%;top:0}
-  .end-frame{inset:16% 12% 7%}.end-frame h2{font-size:clamp(82px,22vw,122px)}.end-frame p{font-size:23px}.end-links{padding:8px 4px;font-size:9px}
+  .end-frame{inset:16% 12% 7%}.end-frame h2{font-size:clamp(82px,22vw,122px)}.end-frame p{font-size:23px}
 }
 @media(max-width:720px) and (max-height:690px){
-  .hero-copy{top:13%}.hero-copy h1{font-size:46px}.monument{height:48%;right:-6%}.hero-key{margin-top:10px}
+  .hero-copy{top:13%}.hero-copy h1{font-size:46px}.monument{height:48%;right:-6%}
   .terms-copy,.prune .terms-copy{top:44%}.pruning{height:34%}.drawing{width:29svh}.terms-copy h2{font-size:39px}
   .work-notes{height:32%}.caption{min-height:19%}
 }
@@ -346,7 +316,7 @@ dialog nav a:nth-child(2){animation-delay:35ms}dialog nav a:nth-child(3){animati
 @media (min-aspect-ratio:3/2) and (max-height:540px){
   :root{--head:46px;--rail:48px;--gutter:18px}
   .hero-copy{top:23%}.hero-copy h1{font-size:clamp(42px,7vw,72px)}
-  .hero-copy .deck{font-size:21px;margin-top:8px}.hero-key{margin-top:13px}
+  .hero-copy .deck{font-size:21px;margin-top:8px}
   .caption{padding-top:10px}.caption p,.disclosure p,.work-notes p{font-size:14px}
   .terms-copy,.prune .terms-copy{top:19%}.terms-copy h2{font-size:43px}
   .terms-copy .deck{font-size:21px;margin-top:10px}.disclosure{margin-top:12px;gap:12px}

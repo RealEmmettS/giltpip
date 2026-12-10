@@ -12,10 +12,8 @@
   const smooth = n => n * n * (3 - 2 * n);
   const sections = $$(".scene");
   const nodes = Object.fromEntries(sections.map(section => [section.id, section]));
-  const menu = $("#chapter-menu");
   history.scrollRestoration="manual";
-  const toggle = $(".menu-toggle");
-  const rail = $$(".rail a");
+  const rail = $$(".rail li");
   const articles = $$(".work-notes article");
   const cards = $$(".faq-cards article");
   const controls = $$(".faq-controls button");
@@ -127,12 +125,6 @@
   const fruitNodes=artData.fruit.map(([name])=>{
     const img=new Image();img.alt="";img.loading="lazy";img.src="assets/art/"+name+".webp";
     $(".fruit-cluster").append(img);return img;
-  });
-  const railNames=rail.map(link=>link.textContent.trim());
-  rail.forEach((link,i)=>{
-    link.setAttribute("aria-label",railNames[i]);
-    const update=()=>{$("span",link).textContent=link.hasAttribute("aria-current")||link.matches(":hover,:focus-visible")?railNames[i]:"";};
-    for(const type of ["pointerenter","pointerleave","focus","blur"])link.addEventListener(type,update);
   });
   const selectMode = () => reduceMotion.matches || params.get("reducedMotion") === "1";
   const imageSize = () => viewW <= 720 ? (devicePixelRatio >= 2.5 ? "" : "-s") :
@@ -250,12 +242,7 @@
     $(".mast").inert = end; $(".edge").inert = end;
   }
   function markRail(index) {
-    rail.forEach((link,i) => {
-      if (i === index) link.setAttribute("aria-current","location");
-      else link.removeAttribute("aria-current");
-      const label=i===index||link.matches(":hover,:focus-visible")?railNames[i]:"";
-      if($("span",link).textContent!==label)$("span",link).textContent=label;
-    });
+    rail.forEach((marker, i) => marker.classList.toggle("current", i === index));
   }
   function drawStars(q) {
     const reveal=easeInOut(q,.04,.44);
@@ -731,7 +718,7 @@
     const pointerSettled=Math.abs(mx-pointerX)+Math.abs(my-pointerY)<.008;
     const seconds=animationTime(now);
     if(!screenshot&&!paintDirty&&!forcePosition&&!focusDestination&&target===progress&&pointerSettled&&lastScene>=0){
-      if(!menu.open&&!document.hidden&&hasIdleMotion(lastScene,progress)){
+      if(!document.hidden&&hasIdleMotion(lastScene,progress)){
         paintActors(lastScene,between(progress,...intervals[lastScene]),seconds);
         requestRender();
       }
@@ -773,7 +760,7 @@
       focusScene(focusDestination.id);focusDestination=null;
     }
     if(Math.abs(mx-pointerX)+Math.abs(my-pointerY)>.008 || progress!==target ||
-      (!screenshot&&!document.hidden&&!menu.open&&hasIdleMotion(active,progress)))requestRender();
+      (!screenshot&&!document.hidden&&hasIdleMotion(active,progress)))requestRender();
   }
   function requestRender() {if(!frame)frame=requestAnimationFrame(render);}
   // A newly decoded part needs the current pose. Preserve wheel interpolation
@@ -788,22 +775,13 @@
     window.scrollTo({top:Math.round(maxScroll*p),behavior:reduced||screenshot?"instant":behavior});
     requestRender();
   }
-  function navigate(id,writeHistory=true,behavior="smooth") {
+  function restoreScene(id) {
     if(!nodes[id])return;
-    if(menu.open)menu.close();
-    if(writeHistory){
-      const actual=clamp(scrollY/maxScroll);
-      const currentId=nodes[sections[lastScene]?.id]?.id||"top";
-      if(location.hash!=="#"+id||currentId!==id){
-        history.replaceState({position:actual,reading:reduced,id:currentId},"","#"+currentId);
-        history.pushState({id},"","#"+id);
-      }
-    }
     warm(nodes[id]);
     if(reduced) {
       nodes[id].scrollIntoView({block:"start",behavior:"instant"});focusScene(id);
     } else {
-      focusDestination={id,p:stops[id]};go(stops[id],id==="apply"?"instant":behavior);
+      focusDestination={id,p:stops[id]};go(stops[id],"instant");
     }
   }
   function configure() {
@@ -825,15 +803,9 @@
     });
     viewport();if(reduced)sceneMap=sections.map(section=>section.offsetTop);
     if(reduced)drawStars(.7);
-    if(nodes[location.hash.slice(1)])navigate(location.hash.slice(1),false,"instant");
+    restoreScene(location.hash.slice(1));
     requestRender();
   }
-  document.addEventListener("click",event=>{
-    const link=event.target.closest("a[href^='#']");
-    if(!link || event.metaKey||event.ctrlKey||event.altKey||event.shiftKey) return;
-    const id=link.getAttribute("href").slice(1);
-    if(nodes[id]){event.preventDefault();navigate(id);}
-  });
   window.addEventListener("popstate",event=>{
     const state=event.state;
     const id=state?.id||location.hash.slice(1)||"top";
@@ -841,16 +813,8 @@
       if(reduced)focusScene(id);
       else focusDestination={id,p:state.position};
       go(state.position,"instant");
-    }else navigate(id,false,"instant");
+    }else restoreScene(id);
   });
-  toggle.addEventListener("click",()=>{
-    if(menu.open)return;
-    menu.showModal();toggle.setAttribute("aria-expanded","true");document.body.classList.add("menu-open");
-    $(".menu-close",menu).focus({preventScroll:true});
-  });
-  $(".menu-close").addEventListener("click",()=>menu.close());
-  menu.addEventListener("click",event=>{if(event.target===menu)menu.close();});
-  menu.addEventListener("close",()=>{document.body.classList.remove("menu-open");toggle.setAttribute("aria-expanded","false");requestRender();});
   for(const [i,button] of controls.entries())button.addEventListener("click",()=>go(questionStops[clamp(lastQuestion+(i?1:-1),0,4)]));
   $("#inquiry").addEventListener("submit",event=>{
     event.preventDefault();

@@ -14,13 +14,13 @@
   <link rel="icon" href="assets/pip.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/art/monument-s.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=a0aa0b20a0c3">
+  <link rel="stylesheet" href="styles.css?v=026f7c9654c0">
   <script src="assets/rigs.js?v=7996091eb04e" defer></script>
   <script src="assets/puppet-parts.js?v=5e4311182084" defer></script>
   <script src="puppets.js?v=5c90e547ebef" defer></script>
   <script src="solid-fruit.js?v=f7de467e0bed" defer></script>
   <script src="cover.js?v=1a87842e8438" defer></script>
-  <script src="app.js?v=e9c672403b6b" defer></script>
+  <script src="app.js?v=9751d6c9935d" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,27 +29,18 @@
       <path d="M17.2 14.5c.3-4 1.5-8.6 5.4-12.1m-3.4 8.3C12 11 9.6 7.5 8.4 3.6c6.2.2 10.1 2.5 10.8 7.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
   </svg>
-  <a class="skip" href="#questions">Skip to questions</a>
   <header class="mast">
-    <a class="brand" href="#top" aria-label="Giltpip home"><svg aria-hidden="true"><use href="#pear-mark"/></svg></a>
-    <span class="mast-name" aria-hidden="true">Giltpip<span>.</span></span>
-    <a class="key top-apply" href="#apply"><span>Apply</span><span class="arrow" aria-hidden="true">↗</span></a>
+    <span class="brand" aria-hidden="true"><svg><use href="#pear-mark"/></svg></span>
+    <span class="mast-name">Giltpip<span>.</span></span>
   </header>
-  <div class="edge">
-    <button class="menu-toggle" aria-label="Open chapter menu" aria-expanded="false" aria-controls="chapter-menu"><span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-    <nav class="rail" aria-label="Chapters">
-      <a href="#model"><span>The model</span></a><a href="#work"><span>The work</span></a><a href="#terms"><span>The terms</span></a><a href="#questions"><span>Questions</span></a>
-    </nav>
+  <div class="edge" aria-hidden="true">
+    <ol class="rail">
+      <li><span>The model</span></li>
+      <li><span>The work</span></li>
+      <li><span>The terms</span></li>
+      <li><span>Questions</span></li>
+    </ol>
   </div>
-  <dialog id="chapter-menu" aria-label="Chapter menu">
-    <button class="menu-close" aria-label="Close chapter menu">×</button>
-    <nav aria-label="Choose a chapter">
-      <a href="#model"><small>Chapter I</small>The model</a>
-      <a href="#work"><small>Chapter II</small>The work</a>
-      <a href="#terms"><small>Chapter III</small>The terms</a>
-      <a href="#questions"><small>Chapter IV</small>Questions</a>
-    </nav>
-  </dialog>
   <main id="journey">
     <section class="scene cover sky show current" id="top" aria-labelledby="hero-title">
       <img class="art cover-cloud" src="assets/art/cloud-s.webp" alt="">
@@ -62,10 +53,9 @@
       <div class="hero-copy">
         <h1 id="hero-title">Built to bear <em>fruit.</em></h1>
         <p class="deck">A software and search studio<br>with a stake in what grows.</p>
-        <a class="key hero-key" href="#apply"><span>Request a partnership</span><span class="arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="caption cover-caption"><span class="tag">Our practice</span><p>We build the tools, bring the right people to them, and earn a share of the growth we create together.</p></div>
-      <a class="continue" href="#model" aria-label="Continue to The model"><span aria-hidden="true">↓</span></a>
+      <span class="scroll-cue" aria-hidden="true">↓</span>
     </section>
     <section class="scene grove" id="model" aria-labelledby="graft-heading">
       <img class="art orchard full" data-art="orchard" src="assets/art/orchard-s.webp" loading="lazy" alt="">
@@ -263,7 +253,7 @@
       <img class="art gardener gardener-left" data-art="tenders-left" src="assets/art/tenders-left-s.webp" loading="lazy" alt="">
       <img class="art gardener gardener-right" data-art="tenders-right" src="assets/art/tenders-right-s.webp" loading="lazy" alt="">
       <canvas class="water" aria-hidden="true"></canvas>
-      <div class="end-frame"><h2>Giltpip<span>.</span></h2><p>A studio with a stake<br>in what grows.</p><div class="end-links"><a href="#apply">Partnerships ↗</a><a href="#top">Back to top ↑</a></div></div>
+      <div class="end-frame"><h2>Giltpip<span>.</span></h2><p>A studio with a stake<br>in what grows.</p></div>
     </footer>
   </main>
 </body>
