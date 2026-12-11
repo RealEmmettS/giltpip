@@ -239,3 +239,7 @@ Run against the real API on 2026-12-08, once each unless noted, with `gemini-nan
 **Not run:** generating a new image directly at 8K (8K was reached by upscaling), video input, Image Search grounding, more than two input images, the Batch API, Files API uploads, Google's `gemini-api` CLI, and every model other than Nano Banana 3 (apart from four `gemini-3-pro-image` calls). Those parts rest on the docs alone.
 
 One run of each is thin evidence. If a real call returns something these scripts do not expect, trust the live docs and fix the script. Details and measurements are in the reference files, and the list of what is observed rather than documented is at the end of [references/live-docs.md](references/live-docs.md).
+
+## Using the artwork in Giltpip
+
+Before generating or extracting art for this repository, read the [Giltpip animation skill](../giltpip-animation/SKILL.md). It shows how the paintings were composed, how to cut and register limbs and props for motion, and which poses to compare when reviewing the result.
