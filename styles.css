@@ -76,8 +76,15 @@ button,a,input,textarea{-webkit-tap-highlight-color:transparent}
 }
 .cover-caption p,.work-notes p,.apply-copy p{font-weight:400;line-height:1.42}
 @media(min-width:721px),(min-aspect-ratio:3/2){
-  .rail li.current{height:18px;margin-block:5.5px;background:#184360;color:#faf8ee;border-radius:0 2px 2px 0}
-  .rail li.current span{display:inline;padding:4px 6px;margin-left:3px}
+  /* Keep each name on the mast's side of the rule, even when a headline
+     or a moving sheet reaches the same height as its chapter tick. */
+  .rail li.current{position:relative}
+  .rail li.current span{
+    display:block;position:absolute;left:calc(var(--rail)*-.5);top:50%;
+    transform:translate(-50%,-50%) rotate(-90deg);
+    padding:5px 8px;letter-spacing:.14em;color:var(--ivory);background:#184360;border-radius:2px
+  }
+  .on-paper .rail li.current span{color:var(--ink);background:#ece5d2}
 }
 .paper{background:#eae3d2 url(assets/art/paper.webp) repeat;color:#28241c}
 .art{position:absolute;display:block;user-select:none;pointer-events:none;max-width:none}
@@ -569,7 +576,6 @@ span.puppet-stage>.puppet-picture,span.puppet-stage>.puppet-poster{position:abso
 }
 @media(min-aspect-ratio:3/2) and (max-height:540px){
   .rail li.current span{display:none}
-  .rail li.current{height:1px;margin-block:14px}
   .rail li.current::before{width:12px}
   .tilt-study{font-size:9px;gap:6px}
   .tilt-study input{width:75px}
