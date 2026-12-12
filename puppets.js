@@ -291,7 +291,8 @@ window.createScenePuppets = function createScenePuppets(materials) {
   const leader=document.querySelector(".leader");
   const tags=Array.from(document.querySelectorAll(".faq-cards article"),(card,i)=>{
     const link=svg("g",leader),side=i%2,pear=sprays[side].pears[Math.floor(i/2)];
-    return {card,side,pear,link,path:svg("path",link),dot:svg("circle",link,{r:2.5})};
+    return {card,side,pear,link,path:svg("path",link),dot:svg("circle",link,{r:2.5}),
+      spark:svg("use",link,{href:"#chart-star",stroke:"none",color:"#ffe6ab"})};
   });
   const brush=.052;
   function carrySprig(q) {
@@ -308,8 +309,7 @@ window.createScenePuppets = function createScenePuppets(materials) {
     looseTip.setAttribute("transform",`translate(${x} ${y}) rotate(${angle}) scale(${scale}) translate(${-cutEnd[0]} ${-cutEnd[1]})`);
     looseTip.style.opacity=1-ease(q,.082,.105);
   }
-  function canopy(q,t,crossing){
-    const travel=limit((q-.292)*8.25,0,4);
+  function canopy(q,t,crossing,travel){
     sprays.forEach(({branch,pears,hinge},side)=>{
       const direction=side?1:-1;
       const age=q-brush-(side?0:.045);
@@ -330,7 +330,7 @@ window.createScenePuppets = function createScenePuppets(materials) {
     });
     if(crossing)carrySprig(q);
     if(q<.14||q>.78||leader.style.visibility==="hidden")return;
-    tags.forEach(({card,side,pear,link,path,dot},i)=>{
+    tags.forEach(({card,side,pear,link,path,dot,spark},i)=>{
       const strength=card.style.visibility==="hidden"?0:(1-ease(Math.abs(travel-i),.17,1.08))*ease(q,.14,.21)*(1-ease(q,.73,.78));
       link.style.opacity=String(strength);
       if(strength<.002)return;
@@ -338,6 +338,10 @@ window.createScenePuppets = function createScenePuppets(materials) {
       const bounds=card.getBoundingClientRect(),end=side?bounds.right:bounds.left,y=bounds.top+bounds.height*.18;
       path.setAttribute("d",`M${tip.x} ${tip.y} Q${(end+tip.x)/2} ${tip.y} ${end} ${y}`);
       dot.setAttribute("cx",end);dot.setAttribute("cy",y);
+      // A bead runs down the same quadratic as the question comes into focus.
+      const run=i===0?ease(q,.18,.285):ease(travel-i,-.83,-.026);
+      const flash=Math.sin(Math.PI*run);
+      spark.setAttribute("transform",`translate(${tip.x+(end-tip.x)*run} ${tip.y+(y-tip.y)*run*run}) scale(${1.6*flash})`);
     });
   }
   const gild=actors.gilder,hammer=actors.mallet;

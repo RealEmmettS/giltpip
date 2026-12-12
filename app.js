@@ -32,6 +32,8 @@
     terms:.475, fit:.565, questions:.641, apply:.846, end:.984};
   const chapterStart = [.033,.201,.391,.600];
   const questionStops = [.643,.667,.691,.715,.739];
+  const questionPosition=p=>clamp((p-questionStops[0])/(questionStops[1]-questionStops[0]),0,questionStops.length-1);
+  const playback=window.createPlayback($(".play"),questionStops,requestRender);
   let reduced, frame = 0, progress = 0, viewW = 0, viewH = 0, maxScroll = 1;
   let mx = 0, my = 0, pointerX = 0, pointerY = 0;
   let lastScene = -1, lastQuestion = 0, focusDestination = null;
@@ -111,6 +113,7 @@
     }
     if(section===nodes.terms)return studyFruit.warm();
   }
+  const graftCopy=$$(".model-copy,.caption",nodes.model);
   const harvestCopy=$$(".model-copy,.caption",nodes.harvest),splitCopy=$$(".model-copy,.caption",nodes.share);
   const splitPaper=$(".split-paper");
   const mix=(a,b,t)=>a+(b-a)*t;
@@ -242,7 +245,7 @@
     html.style.setProperty("--rule",light ? "rgba(53,46,32,.25)" : "rgba(250,248,238,.27)");
     document.body.classList.toggle("at-end",end);
     document.body.classList.toggle("on-paper",light);
-    $(".mast").inert = end; $(".edge").inert = end;
+    $(".edge").inert = end;
   }
   function markRail(index) {
     rail.forEach((marker, i) => marker.classList.toggle("current", i === index));
@@ -312,19 +315,22 @@
     hoist.style.setProperty("--rope",(stage.hoistHeight*.69-hauled)+"px");
     wheel.style.transform=`rotate(${-hauled/Math.max(1,stage.hoistRadius)*180/Math.PI}deg)`;
     transform(load,0,0,1,2.8*Math.sin(lift*Math.PI*2)*Math.sin(lift*Math.PI));
-    const pos=between(p,.201,.318)*2.99;
     articles.forEach((article,i)=>{
-      const local=pos-i;
-      const on=local>=0 && local<1 && p>=.198 && p<.325;
+      const start=.201+i*.039,finish=i===2?.325:start+.039;
+      const on=p>=start && p<finish;
       article.style.visibility=on?"visible":"hidden";
       article.inert=!on;
       if(on){
-        article.style.opacity=String(1-easeInOut(p,.312,.325));
-        transform(article,0,(.45-local)*28);
+        const entry=easeInOut(p,start,start+.004);
+        const exit=easeInOut(p,finish-(i===2?.012:.004),finish);
+        article.style.opacity=String(entry*(1-exit));
+        transform(article,0,18*(1-entry-exit));
       }
     });
     workMeter.parentElement.style.visibility=p>=.201&&p<=.339?"visible":"hidden";
-    workMeter.textContent=Math.round(pose.descent*100)+"%";
+    const percentage=Math.round(pose.descent*100)+"%";
+    if(workMeter.textContent!==percentage)workMeter.textContent=percentage;
+    workMeter.parentElement.style.setProperty("--descent",pose.descent);
   }
   function projectPage(corners,plane=folio){
     // Map a 512px square into the four screen-space corners, including perspective.
@@ -398,13 +404,14 @@
   }
   function renderDrawing(p){
     const pose=workshopPose(p),square=easeInOut(p,.379,.393);
-    const retreat=easeInOut(p,.398,.465),mobile=viewW<=720;
-    const destination=mobile?Math.min(viewW*.80,viewH*.39):Math.min(viewW*.46,viewH*.81);
+    const retreat=easeInOut(p,.398,.465),mobile=viewW<=720 && viewW/viewH<1.5;
+    const compact=mobile && viewH<=690;
+    const destination=mobile?Math.min(viewW*.80,viewH*(compact?.31:.39)):Math.min(viewW*.46,viewH*.81);
     const cover=Math.max(viewW,viewH)*1.14;
     const lens=mix(cover,Math.min(cover,viewH*1.47),easeInOut(p,.384,.402));
     const side=mix(lens,destination,retreat);
     const cx=mix(viewW*.50,mobile?viewW*.50:viewW*.04+destination/2,retreat);
-    const cy=mix(viewH*(.50+.064*easeInOut(p,.386,.401)),viewH*(mobile?.30:.50),retreat);
+    const cy=mix(viewH*(.50+.064*easeInOut(p,.386,.401)),viewH*(compact?.26:mobile?.30:.50),retreat);
     const destinationCorners=[[cx-side/2,cy-side/2],[cx+side/2,cy-side/2],[cx+side/2,cy+side/2],[cx-side/2,cy+side/2]];
     const lift=easeInOut(p,.379,.393);
     const grasp=pose.grasp;
@@ -426,18 +433,21 @@
     pencilStudy.style.opacity=String(1-easeInOut(p,.387,.405));
     const turn=easeInOut(p,.407,.444);
     const adjustable=easeInOut(p,.455,.469);
-    tiltControl.style.visibility=adjustable>0?"visible":"hidden";
-    tiltControl.style.opacity=adjustable;
-    tiltSlider.disabled=adjustable<.95;
+    const depart=easeInOut(p,.506,.514);
+    const controlOpacity=adjustable*(1-depart);
+    tiltControl.style.visibility=controlOpacity>0?"visible":"hidden";
+    tiltControl.style.opacity=controlOpacity;
+    tiltSlider.disabled=controlOpacity<.95;
     folio.classList.toggle("adjustable",!tiltSlider.disabled);
     poseModel(mix(turn,Number(tiltSlider.value)/100,adjustable));
     const open=easeInOut(p,.446,.472);
+    termsCopy.style.opacity=1-depart;
     termsCopy.style.clipPath=`inset(0 0 ${(1-open)*100}% 0)`;
     transform(termsCopy,0,(1-open)*viewH*.042);
   }
   function renderCards(p,q) {
-    const wide=viewW>720;
-    const finger=clamp((p-questionStops[0])/.024,0,4);
+    const wide=viewW>=960;
+    const finger=questionPosition(p);
     lastQuestion=Math.round(finger);
     const drift=smooth(between(q,.76,1));
     passageCloud.style.visibility=drift>0?"visible":"hidden";
@@ -449,18 +459,27 @@
     faqControls.style.visibility=q>.82?"hidden":"visible";
     transform(handles["canopy-left"],-viewW*(.015*q+.23*drift)+mx*8,-q*viewH*.045+my*5,1.02+.13*q);
     transform(handles["canopy-right"],viewW*(.015*q+.23*drift)-mx*8,-q*viewH*.055-my*5,1.04+.09*q);
+    const appear=easeInOut(q,.107,.173),vanish=smooth(between(q,.77,.83));
     cards.forEach((card,i)=>{
       const d=i-finger;
       const distance=Math.abs(d);
       card.inert=i!==lastQuestion;
-      card.style.visibility=distance>(wide?1.40:.74)||q>.83?"hidden":"visible";
+      card.style.visibility=distance>(wide?1.43:.93)||q>.83?"hidden":"visible";
       card.style.zIndex=String(15-Math.round(distance*5));
       if(card.style.visibility==="hidden") return;
-      const vanish=smooth(between(q,.77,.83));
-      card.style.opacity=String((1-vanish)*easeInOut(q,.107,.173));
-      transform(card,d*viewW*(wide?.23:.74),distance*viewH*.044-vanish*viewH*.34,1-.25*Math.min(distance,1.5),d*1.4);
+      const active=1-easeInOut(distance,.11,.40);
+      const paper=1-easeInOut(distance,.21,.36);
+      card.style.setProperty("--paper",paper);
+      card.classList.toggle("lit",paper>.35);
+      const retire=wide?easeInOut(distance,1.04,1.43):easeInOut(distance,.38,.93);
+      card.style.opacity=String((1-vanish)*appear*(1-retire));
+      card.style.setProperty("--selected",active);
+      const step=wide?Math.max(267,Math.min(viewW*.241,393)):Math.min(viewW*.84,360);
+      const swing=Math.sin(d*Math.PI)*3.6;
+      transform(card,d*step,viewH*(distance*.058-vanish*.34-(1-appear)*.08),1-.27*Math.min(distance,1.5),d*2+swing);
     });
-    cardCount.textContent=String(lastQuestion+1).padStart(2,"0")+" / 05";
+    const count=String(lastQuestion+1).padStart(2,"0")+" / 05";
+    if(cardCount.textContent!==count)cardCount.textContent=count;
     controls[0].disabled=lastQuestion===0;controls[1].disabled=lastQuestion===4;
     leader.style.visibility=q<.14||q>.78?"hidden":"visible";
   }
@@ -477,7 +496,7 @@
       case 4: if(onUpperScaffold(progress))puppets.workshop(q,seconds);break;
       case 5: puppets.miniature(q,seconds,easeInOut(progress,.405,.418));break;
       case 6: puppets.prune(q,progress>=intervals[7][0]);break;
-      case 7: puppets.canopy(q,seconds,progress<intervals[6][1]);break;
+      case 7: puppets.canopy(q,seconds,progress<intervals[6][1],questionPosition(progress));break;
       case 8: puppets.pointStars(q,seconds);break;
       case 9:
         puppets.tend(q,seconds);
@@ -486,7 +505,7 @@
     }
   }
   function handoffScale(){
-    return viewW<=720?Math.min(viewH*.00197,viewW*.0035):viewH*.00257;
+    return viewW<=720 && viewW/viewH<1.5?Math.min(viewH*.00197,viewW*.0035):viewH*.00257;
   }
   function registerPickedFruit(p,pick,x,y,draw){
     if(!pickingBox){
@@ -526,18 +545,17 @@
     }
     pickedFruit.style.opacity=1-easeInOut(p,.152,.155);
   }
-  function poseHandoff(p,manual){
+  function poseHandoff(p){
     // The thumb seats on the rind before the slider starts turning its cheek.
-    const gesture=mix(p,Math.max(p,.174),manual);
-    const reach=easeInOut(gesture,.149,.160);
-    const take=easeInOut(gesture,.160,.174);
+    const reach=easeInOut(p,.149,.160);
+    const take=easeInOut(p,.160,.174);
     const dive=easeInOut(p,.171,.203);
     const zoom=1+.97*dive;
     const size=handoffScale()*zoom;
-    const turns=[easeInOut(gesture,.1605,.174),easeInOut(gesture,.161,.173)];
+    const turns=[easeInOut(p,.1605,.174),easeInOut(p,.161,.173)];
     // A rotating cut face sweeps a known radius into the gap. Move each
     // wrist out by that projection before opening room for the falling pip.
-    const clearance=easeInOut(gesture,.161,.1685)*Math.min(viewW*.047,viewH*.047);
+    const clearance=easeInOut(p,.161,.1685)*Math.min(viewW*.047,viewH*.047);
     const spreads=turns.map(turn=>size*58*Math.sin(turn*Math.PI/2)+clearance+viewW*.30*dive);
     const center=viewW*.50+mx*3,level=viewH*(.425+.018*dive)+my*2;
     const gripCenter=center+viewW*.015*(1-take);
@@ -551,7 +569,7 @@
     if(p>=intervals[2][1])carriedPear.style.visibility="hidden";
     for(const [i,hand] of hands.entries()){
       const left=i===0,sign=left?-1:1,mirror=-sign,spread=spreads[i];
-      const receive=easeInOut(gesture,.144,.155);
+      const receive=easeInOut(p,.144,.155);
       const lift=left?-Math.sin(take*Math.PI)*viewH*.026:0;
       const handX=gripCenter+sign*spread+(left?-(1-reach)*viewW*.67:(1-receive)*viewW*.70);
       const handY=level+lift+(left?(1-reach)*viewH*.18:(1-receive)*viewH*.12);
@@ -570,7 +588,7 @@
       hand.solid.turn((1-turns[i])*Math.PI/2);
       hand.palm.style.opacity=hand.wrist.style.opacity=1;
     }
-    const fall=mix(easeInOut(p,.157,.179),1,smooth(manual));
+    const fall=easeInOut(p,.157,.179);
     const drift=Math.max(viewW*.40,size*162)*Math.sin(fall*Math.PI/2);
     const leafX=gripCenter+6.92*size-drift;
     const leafY=level-106.3*size+viewH*(.17*fall+.99*fall*fall);
@@ -591,6 +609,9 @@
         transform(coverCaption,0,h*.18*push);coverCaption.style.opacity=String(1-push);
         break;}
       case 1: {
+        const copy=easeInOut(p,.038,.043)*(1-easeInOut(p,.079,.085));
+        nodes.model.style.setProperty("--wash",copy);
+        graftCopy.forEach(el=>{el.style.opacity=copy;});
         transform(orchards[0],-x*4-q*w*.021,-y*4,1.08+.09*q);
         transform(handles.graft,x*12+q*w*.07,y*7-q*h*.032,1.02+.07*q,-3+q*5);
         const close=easeInOut(q,.05,.37),tighten=easeInOut(q,.41,.70),release=easeInOut(q,.73,1);
@@ -601,7 +622,8 @@
         const clearing=easeInOut(p,.117,.145);
         transform(orchards[1],x*6+(q-.5)*w*.05,y*5,1.18-.08*q);
         orchards[1].style.opacity=String(1-clearing);
-        const copyExit=1-easeInOut(p,.115,.127);
+        const copyExit=easeInOut(p,.086,.092)*(1-easeInOut(p,.115,.124));
+        nodes.harvest.style.setProperty("--wash",copyExit);
         harvestCopy.forEach(el=>{el.style.opacity=String(copyExit);});
         const reach=easeInOut(q,.08,.49),pick=easeInOut(q,.53,.83);
         const load=1.9*easeInOut(q,.41,.53);
@@ -622,13 +644,16 @@
         handles["near-leaves"].style.opacity=String(1-clearing);
         break;}
       case 3: {
-        const manual=Number(pullSlider.value)/100;
         splitPaper.style.opacity=String(easeInOut(p,.154,.159));
-        pullPear.style.visibility=p>=.157&&p<.178?"visible":"hidden";
-        const copy=easeInOut(p,.130,.139)*(1-easeInOut(p,.140,.149));
+        pullPear.style.visibility=p>=.157&&p<.179?"visible":"hidden";
+        pullPear.style.opacity=easeInOut(p,.157,.16)*(1-easeInOut(p,.175,.179));
+        const opening=Math.round(between(p,.160,.175)*100);
+        if(Number(pullSlider.value)!==opening)pullSlider.value=opening;
+        const copy=easeInOut(p,.129,.135)*(1-easeInOut(p,.143,.149));
+        nodes.share.style.setProperty("--wash",copy);
         splitCopy.forEach(el=>{el.style.opacity=String(copy);});
-        poseHandoff(p,manual);
-        const exposure=Math.max(between(p,.156,.178),manual);
+        poseHandoff(p);
+        const exposure=between(p,.156,.178);
         const seedDrop=between(exposure,.405,.65),grow=easeInOut(exposure,.645,.852);
         const landed=easeInOut(exposure,.646,.675);
         puppets.germinate(grow);
@@ -642,7 +667,7 @@
       case 5:renderDrawing(p);break;
       case 6: {
         transform(handles.pruning,x*10+w*(1-q)*.022,y*5,1+.055*q);
-        fitCopy.style.opacity=1-easeInOut(p,.58,.59);
+        fitCopy.style.opacity=easeInOut(p,.519,.528)*(1-easeInOut(p,.58,.59));
         break;}
       case 7:renderCards(p,q);break;
       case 8:
@@ -713,6 +738,9 @@
   function render() {
     if(frame)cancelAnimationFrame(frame);
     frame=0;
+    const now=performance.now();
+    const playing=playback.playing;
+    const target=playing?playback.advance(now,maxScroll):clamp(scrollY/maxScroll);
     if(reduced) {
       let current=0;
       sceneMap.forEach((top,i)=>{if(scrollY+viewH*.4 >=top) current=i;});
@@ -723,7 +751,6 @@
       }
       return;
     }
-    const now=performance.now(),target=clamp(scrollY/maxScroll);
     const pointerSettled=Math.abs(mx-pointerX)+Math.abs(my-pointerY)<.008;
     const seconds=animationTime(now);
     if(!screenshot&&!paintDirty&&!forcePosition&&!focusDestination&&target===progress&&pointerSettled&&lastScene>=0){
@@ -735,7 +762,7 @@
     }
     // Keep native scroll as the authority. A short, time-based catch-up damps wheel steps.
     const delta=Math.min(90,Math.max(1,now-lastTick));lastTick=now;
-    if(forcePosition||screenshot||!finePointer.matches||Math.abs(target-progress)<.00002)progress=target;
+    if(playing||forcePosition||screenshot||!finePointer.matches||Math.abs(target-progress)<.00002)progress=target;
     else progress=target-clamp(target-progress,-.027,.027)*Math.exp(-delta/72);
     forcePosition=false;paintDirty=false;
     mx+=(pointerX-mx)*.16;my+=(pointerY-my)*.16;
@@ -753,6 +780,9 @@
     });
     if(active!==lastScene) {
       lastScene=active;
+      if(active===0 && tiltSlider.value!=="100"){
+        tiltSlider.value="100";adjustStudy();
+      }
       document.body.classList.toggle("on-scaffold",active===4);
       sections.forEach((section,i)=>{section.inert=i!==active;section.classList.toggle("current",i===active);});
       puppets.warm(sections[active],invalidatePaint);
@@ -760,10 +790,11 @@
     }
     // The orchard sits two screens down. Start decoding on the first scroll
     // while the opening painting is still fully in view.
-    if(active===0&&progress>.002)warm(sections[1]);
+    if(active===0&&(progress>.002||playing))warm(sections[1]);
+    if(playing && active===2 && progress>.117)warm(nodes.work);
     // The upper-left corner stays on ivory after the leaf has revealed
     // the middle of the scaffold. Switch the mast as the leaf reaches it.
-    setTheme((progress>=.130&&progress<.1995)||active===5,active===9);
+    setTheme((progress>=.130&&progress<.1995)||(progress>=.359&&progress<.522),active===9);
     markRail(active>=8?-1:chapterStart.filter(p=>progress>=p).length-1);
     if(focusDestination && Math.abs(progress-focusDestination.p)<.003) {
       focusScene(focusDestination.id);focusDestination=null;
@@ -780,6 +811,7 @@
     el.setAttribute("tabindex","-1");el.focus({preventScroll:true});
   }
   function go(p,behavior="smooth") {
+    playback.pause();
     if(behavior==="instant"||screenshot)forcePosition=true;
     window.scrollTo({top:Math.round(maxScroll*p),behavior:reduced||screenshot?"instant":behavior});
     requestRender();
@@ -792,6 +824,10 @@
     } else {
       focusDestination={id,p:stops[id]};go(stops[id],"instant");
     }
+  }
+  function configurePlayback(){
+    if(reduced)sceneMap=sections.map(section=>section.offsetTop);
+    playback.configure(reduced?[...sceneMap.map(top=>clamp(top/maxScroll)),1]:null);
   }
   function configure() {
     reduced=selectMode();lastScene=-1;focusDestination=null;forcePosition=true;
@@ -811,7 +847,7 @@
       const [,left,top,width,height]=artData.fruit[i];
       Object.assign(img.style,{left:left+"%",top:top+"%",width:width+"%",height:height+"%"});
     });
-    viewport();if(reduced)sceneMap=sections.map(section=>section.offsetTop);
+    viewport();configurePlayback();
     if(reduced)drawStars(.7);
     restoreScene(location.hash.slice(1));
     requestRender();
@@ -833,15 +869,18 @@
       if(!field.value.trim()){field.setCustomValidity("Please enter a few words.");field.reportValidity();return;}
     }
     if(!form.reportValidity())return;
-    for(const child of form.children)if(!child.classList.contains("receipt"))child.hidden=true;
+    for(const child of form.children)if(!child.classList.contains("receipt"))child.inert=true;
     const receipt=$(".receipt",form);receipt.hidden=false;receipt.focus({preventScroll:true});
   });
   $("#inquiry").addEventListener("input",event=>event.target.setCustomValidity(""));
   inquiry.querySelector("button[type=submit]").disabled=false;
-  pullSlider.addEventListener("input",invalidatePaint);
+  // Scrub the same interval the scroll uses, including the falling pip.
+  // Letting go anywhere leaves the scroll, both hands and the slider in sync.
+  pullSlider.addEventListener("input",()=>go(mix(.160,.175,Number(pullSlider.value)/100),"instant"));
   function adjustStudy(){
     const v=Number(tiltSlider.value);
-    tiltSlider.setAttribute("aria-valuetext",v===100?"Overhead view":v===0?"Elevation view":Math.round(v*.9)+" degrees toward overhead");
+    tiltSlider.setAttribute("aria-valuetext",v===100?"Overhead view":v===0?"Elevation view":Math.round(32+v*.58)+" degrees above horizontal");
+    tiltControl.querySelector("output").textContent=Math.round(32+v*.58)+"°";
     invalidatePaint();
   }
   tiltSlider.addEventListener("input",adjustStudy);
@@ -866,8 +905,9 @@
   },{passive:true});
   document.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;requestRender();});
   window.addEventListener("resize",()=>{
-    const oldSize=imageSize();viewport();
-    if(reduced) {sceneMap=sections.map(s=>s.offsetTop);drawStars(.7);}
+    const oldSize=imageSize(),oldMax=maxScroll;viewport();
+    if(reduced) {configurePlayback();drawStars(.7);}
+    else if(oldMax!==maxScroll)playback.place(progress,maxScroll);
     if(oldSize!==imageSize()){
       readMedia.clear();warmSections.clear();warm(sections[lastScene]);warm(sections[lastScene+1]);
     }

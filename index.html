@@ -14,14 +14,15 @@
   <link rel="icon" href="assets/pip.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/art/monument-s.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=4522c8ae2cb5">
+  <link rel="stylesheet" href="styles.css?v=af9659832f05">
   <script src="assets/rigs.js?v=94caa293a6e7" defer></script>
   <script src="assets/puppet-parts.js?v=b185a8f6b8c7" defer></script>
-  <script src="puppets.js?v=baefc24d150f" defer></script>
+  <script src="puppets.js?v=aacaff7c6661" defer></script>
   <script src="solid-fruit.js?v=f7de467e0bed" defer></script>
-  <script src="cover.js?v=1a87842e8438" defer></script>
+  <script src="cover.js?v=b9994760b9f4" defer></script>
   <script src="finale.js?v=931a15e22af5" defer></script>
-  <script src="app.js?v=037d6a30f4cc" defer></script>
+  <script src="playback.js?v=d778d7df2af2" defer></script>
+  <script src="app.js?v=9667136ec402" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,6 +35,15 @@
   <header class="mast">
     <span class="brand" aria-hidden="true"><svg><use href="#pear-mark"/></svg></span>
     <span class="mast-name">Giltpip<span>.</span></span>
+    <button class="play" type="button" hidden>
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" opacity=".46"/>
+        <circle class="elapsed" cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 16 16)"/>
+        <path class="start" fill="currentColor" d="M13 10.5 22 16 13 21.5Z"/>
+        <path class="pause" stroke="currentColor" stroke-width="2.5" d="M13.5 11v10m5-10v10"/>
+      </svg>
+      <span>Play Naturally</span>
+    </button>
   </header>
   <div class="edge" aria-hidden="true">
     <ol class="rail">
@@ -197,7 +207,7 @@
       </div>
       <img class="pencil-study" src="assets/puppets/architect-registered-study.webp" loading="lazy" alt="">
       </div>
-      <label class="tilt-study">Tilt the study <input type="range" min="0" max="100" value="100" aria-label="Tilt the architectural study" aria-valuetext="Overhead view"></label>
+      <label class="tilt-study">Tilt the study <input type="range" min="0" max="100" value="100" aria-label="Tilt the architectural study" aria-valuetext="Overhead view"><output aria-hidden="true">90°</output></label>
       <div class="terms-copy"><h2 id="terms-heading">A stake in <br>what grows.</h2><p class="deck">We cover the build, the search work, and the time it takes to get traction.</p><div class="disclosure"><span class="tag">The agreement</span><p>We agree on a baseline before we begin. Our share comes from new revenue above it. The product and the work belong to you.</p></div></div>
     </section>
     <section class="scene prune sky" id="fit" aria-labelledby="fit-heading">
@@ -245,7 +255,14 @@
         <button class="key" type="submit" disabled><span>Complete application</span><span class="arrow" aria-hidden="true">↗</span></button>
         <noscript><p>Enable JavaScript to try the local application.</p></noscript>
         <p class="form-hint">Local demo. Your details stay in this browser.</p>
-        <p class="receipt" role="status" tabindex="-1" hidden>Demo complete. Your application stayed in this browser.</p>
+        <div class="receipt" role="status" tabindex="-1" hidden>
+          <svg viewBox="0 0 92 92" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="46" cy="46" r="44"/><circle cx="46" cy="46" r="38" stroke-width="4" stroke-dasharray=".8 3.18"/>
+            <use href="#pear-mark" x="28" y="21" width="36" height="46"/>
+            <use href="#chart-star" x="27" y="29"/><use href="#chart-star" x="65" y="36"/>
+          </svg>
+          <h3>Demo complete.</h3><p>Your application stayed in this browser.</p>
+        </div>
       </form></div>
     </section>
     <footer class="scene finale sky" id="end" aria-label="Giltpip studio">

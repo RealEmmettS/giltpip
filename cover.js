@@ -55,6 +55,16 @@ window.createCoverActors = function createCoverActors(stage, actors) {
     const fade = Math.min(Math.max((age - .085) / .34, 0), 1);
     return rise * rise * (3 - 2 * rise) * (1 - fade * fade * (3 - 2 * fade));
   }
+  // Three fixed facets on the hammered surface. Each reflects the light
+  // briefly as the cloth clears the first patch on its downward stroke.
+  const facets = [[650,1205,110,.108],[544,960,82,.165],[594,880,155,.218]]
+    .map(([x,y,size,contact])=>{
+      const node=document.createElement("i");
+      node.className="cover-actor facet";
+      place(node,[(x-size/2)/13.56,(y-size/2)/19.5,size/13.56,size/19.5]);
+      stage.append(node);
+      return {node,contact};
+    });
   const polisher = actor("polisher");
   const torso = joint(polisher, "waist", 121, 231);
   const shoulder = joint(torso, "shoulder", 176, 138);
@@ -106,6 +116,12 @@ window.createCoverActors = function createCoverActors(stage, actors) {
     for (let i = 0; i < burnish.length; i++) {
       const pass = .035 + .213 * i;
       burnish[i].style.opacity = (.84 * Math.max(afterWipe(turn, pass), afterWipe(turn, 1 - pass))).toFixed(3);
+    }
+    for(const {node,contact} of facets){
+      const age=(turn+1-contact)%1;
+      const flash=age<.166 ? Math.sin(Math.PI*age/.166)**2 : 0;
+      node.style.opacity=flash.toFixed(3);
+      if(flash)node.style.transform=`scale(${.35+.65*flash}) rotate(${age*85-10}deg)`;
     }
 
     const scoop = (1 - Math.cos(scroll * 7.8 + seconds * 1.13)) / 2;
