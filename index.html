@@ -14,16 +14,18 @@
   <link rel="icon" href="assets/pip.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/art/monument-s.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=026f7c9654c0">
-  <script src="assets/rigs.js?v=7996091eb04e" defer></script>
-  <script src="assets/puppet-parts.js?v=5e4311182084" defer></script>
-  <script src="puppets.js?v=5c90e547ebef" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4522c8ae2cb5">
+  <script src="assets/rigs.js?v=94caa293a6e7" defer></script>
+  <script src="assets/puppet-parts.js?v=b185a8f6b8c7" defer></script>
+  <script src="puppets.js?v=baefc24d150f" defer></script>
   <script src="solid-fruit.js?v=f7de467e0bed" defer></script>
   <script src="cover.js?v=1a87842e8438" defer></script>
-  <script src="app.js?v=9751d6c9935d" defer></script>
+  <script src="finale.js?v=931a15e22af5" defer></script>
+  <script src="app.js?v=037d6a30f4cc" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path id="chart-star" d="M0-4 1-1 4 0 1 1 0 4 -1 1 -4 0 -1-1Z" fill="currentColor"/>
     <symbol id="pear-mark" viewBox="0 0 36 46">
       <path d="M17.7 13.3c-5.5-.4-6 6.1-8.6 10.3C6.3 28.1 2.9 31.2 4.5 37c1.5 5.4 6.4 7 13.3 7 7.8 0 13.3-2.9 13.7-9.2.4-5.2-3.6-8.6-5.6-12.2-2.4-4.4-2.9-9.8-8.2-9.3Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
       <path d="M17.2 14.5c.3-4 1.5-8.6 5.4-12.1m-3.4 8.3C12 11 9.6 7.5 8.4 3.6c6.2.2 10.1 2.5 10.8 7.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -221,7 +223,6 @@
       <img class="art arriving-cloud" src="assets/art/cloud-close.webp" loading="lazy" alt="">
       <div class="observatory" aria-hidden="true">
         <svg class="sky-chart" viewBox="0 0 240 240" fill="none">
-          <defs><path id="chart-star" d="M0-4 1-1 4 0 1 1 0 4 -1 1 -4 0 -1-1Z" fill="currentColor"/></defs>
           <g class="chart-rings" stroke="currentColor"><circle cx="120" cy="120" r="107"/><circle cx="120" cy="120" r="101" stroke-width="3" stroke-dasharray=".65 4.64"/><circle cx="120" cy="120" r="95"/>
             <ellipse cx="120" cy="120" rx="95" ry="41" transform="rotate(-29 120 120)"/>
             <path d="M28 142Q109 59 208 85M77 34Q143 113 160 205M39 174Q111 116 209 103" stroke-dasharray="1 3"/>
@@ -231,7 +232,7 @@
             <path pathLength="1" d="M122 79 134 88 139 108 153 131 158 151 149 166 129 174 107 171 90 160 85 143 93 122 104 105 111 86Z M122 79 125 66 135 52 M124 71 108 69 97 59 115 59Z"/>
           </g>
           <g class="chart-lights"><use href="#chart-star" x="122" y="79"/><use href="#chart-star" x="135" y="52"/><use href="#chart-star" x="97" y="59"/><use href="#chart-star" x="139" y="108"/><use href="#chart-star" x="158" y="151"/><use href="#chart-star" x="129" y="174"/><use href="#chart-star" x="90" y="160"/><use href="#chart-star" x="93" y="122"/></g>
-          <g fill="currentColor" opacity=".8"><circle cx="57" cy="87" r="1.2"/><circle cx="72" cy="111" r=".9"/><circle cx="168" cy="76" r="1.4"/><circle cx="178" cy="105" r=".9"/><circle cx="69" cy="155" r=".9"/><circle cx="110" cy="194" r="1.1"/><circle cx="179" cy="153" r="1"/><circle cx="66" cy="65" r=".7"/></g>
+          <g class="chart-dust" fill="currentColor" opacity=".8"><circle cx="57" cy="87" r="1.2"/><circle cx="72" cy="111" r=".9"/><circle cx="168" cy="76" r="1.4"/><circle cx="178" cy="105" r=".9"/><circle cx="69" cy="155" r=".9"/><circle cx="110" cy="194" r="1.1"/><circle cx="179" cy="153" r="1"/><circle cx="66" cy="65" r=".7"/></g>
         </svg>
         <img class="art astronomer" data-art="astronomer" src="assets/art/astronomer-s.webp" loading="lazy" alt="">
       </div>
@@ -253,8 +254,19 @@
       <img class="art gardener gardener-left" data-art="tenders-left" src="assets/art/tenders-left-s.webp" loading="lazy" alt="">
       <img class="art gardener gardener-right" data-art="tenders-right" src="assets/art/tenders-right-s.webp" loading="lazy" alt="">
       <canvas class="water" aria-hidden="true"></canvas>
-      <div class="end-frame"><h2>Giltpip<span>.</span></h2><p>A studio with a stake<br>in what grows.</p></div>
+      <div class="end-frame"><h2>Giltpip<span><i aria-hidden="true"></i>.</span></h2><p>A studio with a stake<br>in what grows.</p></div>
     </footer>
+    <!-- This plane crosses the dust mask between the observatory and the orchard. -->
+    <svg class="star-flight" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="starlight">
+          <stop stop-color="#fff9e2" stop-opacity=".94"/>
+          <stop offset=".22" stop-color="#ffe595" stop-opacity=".44"/>
+          <stop offset=".56" stop-color="#f5c36a" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#eab059" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+    </svg>
   </main>
 </body>
 </html>

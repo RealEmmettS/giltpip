@@ -179,8 +179,14 @@ window.createScenePuppets = function createScenePuppets(materials) {
   hedger.image("body");
   const nearShear=grasp(hedger,"near",[187,269],[225.4,244.6],[249.9,182.6],rightGrip);
   const prunedTree=actors["pruning-tree"];prunedTree.image("stock");
-  const tip=prunedTree.image("tip"),cutEnd=[485*treeUnit,554*treeUnit];
-  function prune(q){
+  const tipJoint=prunedTree.joint("cut-end"),cutEnd=[485*treeUnit,554*treeUnit];
+  const tip=prunedTree.image("tip",tipJoint);
+  tip.id="cut-sprig";
+  // The incoming canopy is masked separately. Carry the very same crop on
+  // the near side of that mask, with the branch's screen scale at release.
+  const cutting=svg("svg",document.querySelector("#journey"),{class:"cutting","aria-hidden":"true",focusable:"false"});
+  const looseTip=svg("use",cutting,{href:"#cut-sprig"});
+  function prune(q,crossing){
     const bite=phrase(q,[[0,0],[.16,0],[.31,-.21],[.41,.13],[.48,1],[.54,.96],[.63,1],[.82,.22],[1,.18]]);
     const rest=ease(q,.59,.94);
     let dx=-9*rest,dy=18*rest;
@@ -193,8 +199,9 @@ window.createScenePuppets = function createScenePuppets(materials) {
     for(const [jaw,angle] of [[farJaw,a],[nearJaw,b]])jaw.setAttribute("transform",`translate(${dx} ${dy}) rotate(${angle} 261 69)`);
     farShear.hold(point(leftGrip,pin,a,dx,dy),a);nearShear.hold(point(rightGrip,pin,b,dx,dy),b);
     // Both painted cutting edges cross this fibre at .462 of the passage.
-    const release=.462,drop=limit((q-release)/.44,0,1),swing=ease(q,release,.54);
-    tip.setAttribute("transform",`translate(${-54*drop} ${455*drop*drop}) rotate(${-12*swing-106*drop} ${cutEnd.join(" ")})`);
+    const release=.462,drop=limit((q-release)/.324,0,1),swing=ease(q,release,.54);
+    tipJoint.style.opacity=crossing?0:1;
+    tipJoint.setAttribute("transform",`translate(${-38*drop} ${88*drop*drop}) rotate(${-12*swing-68*drop} ${cutEnd.join(" ")})`);
   }
   const reader=actors.reader;
   const pointingWrist=[223.2,39.2];
@@ -212,14 +219,21 @@ window.createScenePuppets = function createScenePuppets(materials) {
     const progress=(ease(q,.13,.79)*5+t*.17)%stars.length;
     const a=Math.floor(progress),b=(a+1)%stars.length,blend=ease(progress-a,.44,.91);
     const xy=(star,axis)=>Number(star.getAttribute(axis));
-    const local=["x","y"].map(axis=>xy(stars[a],axis)*(1-blend)+xy(stars[b],axis)*blend);
+    // Gather at the lowest point, then sweep up the right edge to the stem.
+    // Ease out of the idle cycle so the release is a single scroll pose.
+    const gather=ease(q,.68,.744),sweep=ease(q,.744,.848);
+    const local=["x","y"].map(axis=>{
+      const idle=xy(stars[a],axis)*(1-blend)+xy(stars[b],axis)*blend;
+      const aim=xy(stars[5],axis)*(1-sweep)+xy(stars[1],axis)*sweep;
+      return idle*(1-gather)+gather*(aim+(axis==="x"?32*Math.sin(Math.PI*sweep):0));
+    });
     const star=screenPoint(chart,local),matrix=reader.group.getScreenCTM();
     if(!matrix||!matrix.a||!matrix.d)return;
     const aim=star.matrixTransform(matrix.inverse());
     const bearing=Math.atan2(aim.y-92,aim.x-163)*deg;
     const shoulder=limit(bearing+49,-28,64);
     const lift=ease(q,.06,.33);
-    const fold=8*Math.sin(blend*Math.PI);
+    const fold=8*Math.sin(blend*Math.PI)*(1-gather)+5*Math.sin(Math.PI*sweep);
     const humerus=14*(1-lift)+shoulder*.86+fold;
     const forearm=3*(1-lift)+shoulder*.14-fold*1.7;
     pointing.pose(humerus,forearm);
@@ -227,7 +241,11 @@ window.createScenePuppets = function createScenePuppets(materials) {
     const sight=Math.atan2(aim.y-wristWorld[1],aim.x-wristWorld[0])*deg;
     rotate(pointHand,limit(sight+59-humerus-forearm,-18,21)*lift,pointingWrist);
     rotate(head,limit(shoulder*.12,-4,7),[126,76]);
-    for(let i=0;i<stars.length;i++)stars[i].style.opacity=String(i===a?1-.42*blend:i===b?.58+.42*blend:.48);
+    for(let i=0;i<stars.length;i++){
+      const idle=i===a?1-.42*blend:i===b?.58+.42*blend:.48;
+      const wake=i===5?1:.48+.52*ease(xy(stars[i],"y")-local[1],-24,8);
+      stars[i].style.opacity=String(idle*(1-gather)+gather*Math.max(wake,ease(q,.795,.826)));
+    }
   }
   const pinch=actors.pinch,brace=actors.brace,stock=actors.stock;
   stock.image("body");const scion=stock.image("scion");
@@ -275,11 +293,27 @@ window.createScenePuppets = function createScenePuppets(materials) {
     const link=svg("g",leader),side=i%2,pear=sprays[side].pears[Math.floor(i/2)];
     return {card,side,pear,link,path:svg("path",link),dot:svg("circle",link,{r:2.5})};
   });
-  function canopy(q,t){
-    const arrival=ease(q,.02,.25),travel=limit((q-.292)*8.25,0,4);
+  const brush=.052;
+  function carrySprig(q) {
+    const matrix=tipJoint.getScreenCTM();
+    if(!matrix)return;
+    const start=new DOMPoint(...cutEnd).matrixTransform(matrix);
+    // Broad leaf on the inside edge of the right bough, below the two pears.
+    const leaf=screenPoint(sprays[1].branch,[199,225]);
+    const meet=ease(q,0,brush), fall=ease(q,brush,.106);
+    const x=start.x+(leaf.x-start.x)*meet-48*fall;
+    const y=start.y+(leaf.y-start.y)*meet+innerHeight*.67*fall*fall;
+    const scale=Math.hypot(matrix.a,matrix.b);
+    const angle=Math.atan2(matrix.b,matrix.a)*deg-30*meet-126*fall;
+    looseTip.setAttribute("transform",`translate(${x} ${y}) rotate(${angle}) scale(${scale}) translate(${-cutEnd[0]} ${-cutEnd[1]})`);
+    looseTip.style.opacity=1-ease(q,.082,.105);
+  }
+  function canopy(q,t,crossing){
+    const travel=limit((q-.292)*8.25,0,4);
     sprays.forEach(({branch,pears,hinge},side)=>{
       const direction=side?1:-1;
-      const settle=arrival*(1-arrival)*22;
+      const age=q-brush-(side?0:.045);
+      const settle=phrase(age,[[0,0],[.026,-6.5],[.069,3.1],[.106,-1.25],[.164,0]]);
       const gust=phrase(phase(0,t,0,8.3,side*.2),[[0,0],[.30,0],[.44,1],[.67,-.48],[.79,.18],[.94,0],[1,0]]);
       const sways=pears.map((_,i)=>{
         let swing=0;
@@ -287,11 +321,14 @@ window.createScenePuppets = function createScenePuppets(materials) {
           const age=travel-k+.33-i*.038;
           if(age>0)swing+=Math.sin(age*7.7)*Math.exp(-age*3.2)*(side===k%2&&i===Math.floor(k/2)?14:3);
         }
-        return swing+(2.4-i*.37)*gust;
+        const delay=side?(2-i)*.009:(2-i)*.014;
+        const echo=phrase(age-delay,[[0,0],[.03,1],[.074,-.5],[.114,.18],[.163,0]]);
+        return swing+(2.4-i*.37)*gust+echo*(!side&&i===0?10:5);
       });
       rotate(branch,direction*(settle+sways[2]*.44),hinge);
       pears.forEach(({node,anchor},i)=>rotate(node,direction*sways[i],anchor));
     });
+    if(crossing)carrySprig(q);
     if(q<.14||q>.78||leader.style.visibility==="hidden")return;
     tags.forEach(({card,side,pear,link,path,dot},i)=>{
       const strength=card.style.visibility==="hidden"?0:(1-ease(Math.abs(travel-i),.17,1.08))*ease(q,.14,.21)*(1-ease(q,.73,.78));
@@ -308,6 +345,12 @@ window.createScenePuppets = function createScenePuppets(materials) {
   const glint=svg("path",rubbedGold,{fill:"none",stroke:"#f9dfa3","stroke-width":2.1,"stroke-linecap":"round"});
   const burnish=limb(gild,"high",[146,104],[124,115],[65,107]);
   const leafHand=limb(gild,"low",[178,142],[162,161],[113,189]);
+  const imprint=hammer.joint("imprint");
+  svg("path",imprint,{d:"M-10 -2 Q-4 -6 6 -3 L9 0 L3 4 L-6 3Z",fill:"#fff4c4"});
+  svg("path",imprint,{d:"M-8 1 Q-3 5 4 3",stroke:"#ae7228","stroke-width":1.3,fill:"none"});
+  const foil=hammer.joint("loose-gold");
+  svg("path",foil,{d:"M-7 -3 L-2 -4 L1 -2 L5 -4 L7 2 L1 4 L-5 2Z",fill:"#d19638"});
+  svg("path",foil,{d:"M-7 -3 L-2 -4 L1 -2 L5 -4 L3 1 L-5 2Z",fill:"#fff2ad"});
   const tap=hammer.joint("hammer-elbow");
   hammer.image("highFore",tap);
   const braceTool=limb(hammer,"low",[132,180],[109,202],[77,232]);
@@ -332,6 +375,24 @@ window.createScenePuppets = function createScenePuppets(materials) {
     const tip=point([27,96],[94,105],-8*amount);
     return point(point(tip,[124,115],25*amount),[146,104],-9*amount);
   }
+  // The lower end of the mallet head at the first stroke's deepest point.
+  // Leave the imprint on the plate instead of taking it back up with the hand.
+  const flickBeats=[[0,0],[.28,2],[.40,12],[.46,-8],[.55,2],[.59,-3],[.77,0],[1,0]];
+  const contact=.445;
+  const strike=point(point([55,183],[104,176],phrase(contact,flickBeats)),[123,172],-12);
+  imprint.setAttribute("opacity",0);
+  foil.setAttribute("opacity",0);
+  imprint.setAttribute("transform","translate("+strike.join(" ")+") rotate(12)");
+  function shedLeaf(beat,q) {
+    const age=limit((beat-contact)/.49,0,1);
+    const gilded=ease(q,.49,.548)*(1-ease(q,.623,.65));
+    imprint.style.opacity=.75*gilded*ease(age,0,.04)*(1-ease(age,.1,.54));
+    foil.style.opacity=gilded*ease(age,0,.065)*(1-ease(age,.7,1));
+    if(!gilded||age<=0||age>=1)return;
+    const x=strike[0]-49*(1-Math.exp(-5*age))+8*Math.sin(12*age);
+    const y=strike[1]+107*age*age-22*Math.sin(Math.PI*age);
+    foil.setAttribute("transform",`translate(${x} ${y}) rotate(${-64*age+46*Math.sin(9*age)}) scale(1 ${Math.cos(12*age)})`);
+  }
   function workshop(q,t){
     const f=phase(q,t,3.3,3.4),rub=phrase(f,[[0,0],[.12,0],[.42,1],[.49,.98],[.73,-.14],[.84,0],[1,0]]);
     burnish.pose(-9*rub,25*rub);leafHand.pose(4*rub,11*rub);
@@ -342,8 +403,9 @@ window.createScenePuppets = function createScenePuppets(materials) {
     const beat=phase(q,t,4.7,2.3,.21);
     const stroke=phrase(beat,[[0,0],[.22,19],[.38,23],[.445,-12],[.51,1],[.58,-6],[.74,2],[1,0]]);
     rotate(tap,stroke,[123,172]);braceTool.pose(2*stroke/23,-4*stroke/23);
-    const flick=phrase(beat,[[0,0],[.28,2],[.40,12],[.46,-8],[.55,2],[.59,-3],[.77,0],[1,0]]);
+    const flick=phrase(beat,flickBeats);
     rotate(malletWrist,flick,[104,176]);
+    shedLeaf(beat,q);
   }
   const ladder=actors["mini-ladder"],mason=actors["mini-cloth"];
   ladder.image("body");const bucket=ladder.image("bucket"),climb=limb(ladder,"",[151,106],[200,99],[252,34]);

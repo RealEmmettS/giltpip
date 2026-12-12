@@ -29,7 +29,7 @@
     [.324,.527], [.508,.606], [.585,.783], [.765,.922], [.895,1]
   ];
   const stops = {top:0, model:.059, harvest:.116, share:.166, work:.220,
-    terms:.475, fit:.565, questions:.641, apply:.846, end:.968};
+    terms:.475, fit:.565, questions:.641, apply:.846, end:.984};
   const chapterStart = [.033,.201,.391,.600];
   const questionStops = [.643,.667,.691,.715,.739];
   let reduced, frame = 0, progress = 0, viewW = 0, viewH = 0, maxScroll = 1;
@@ -115,10 +115,10 @@
   const splitPaper=$(".split-paper");
   const mix=(a,b,t)=>a+(b-a)*t;
   let stage,pickingBox;
-  const faqTitle=$("#faq-heading"),faqControls=$(".faq-controls");
+  const fitCopy=$(".prune .terms-copy"),faqTitle=$("#faq-heading"),faqControls=$(".faq-controls");
   const leader=$(".leader");
   const coverCopy=$(".hero-copy"),coverCaption=$(".cover-caption"),termsCopy=$(".terms .terms-copy");
-  const applicationCopy=$(".apply-copy"),inquiry=$("#inquiry"),endFrame=$(".end-frame");
+  const applicationCopy=$(".apply-copy"),inquiry=$("#inquiry");
   const pullPear=$(".pull-pear"),pullSlider=$("input",pullPear);
   const passageCloud=$(".passage-cloud"),arrivingCloud=$(".arriving-cloud");
   const skyCloud=$(".final-cloud");
@@ -126,10 +126,13 @@
     const img=new Image();img.alt="";img.loading="lazy";img.src="assets/art/"+name+".webp";
     $(".fruit-cluster").append(img);return img;
   });
+  const finale=window.createFinale(handles.sapling,fruitNodes,artData.fruit);
+  document.fonts.ready.then(()=>{finale.resize();invalidatePaint();});
   const selectMode = () => reduceMotion.matches || params.get("reducedMotion") === "1";
   const imageSize = () => viewW <= 720 ? (devicePixelRatio >= 2.5 ? "" : "-s") :
     (viewW * Math.min(devicePixelRatio,2) > 2150 ? "-xl" : "");
   const viewport = () => {
+    finale.resize();
     viewW = html.clientWidth; viewH = window.innerHeight;
     plantUnit=viewH*parseFloat(getComputedStyle(germination).getPropertyValue("--plant-height"))/99600;
     transfer.setAttribute("viewBox",`0 0 ${viewW} ${viewH}`);
@@ -244,11 +247,13 @@
   function markRail(index) {
     rail.forEach((marker, i) => marker.classList.toggle("current", i === index));
   }
-  function drawStars(q) {
+  function drawStars(q,departed=false) {
     const reveal=easeInOut(q,.04,.44);
     chartPath.style.strokeDashoffset=String(1-reveal);
-    chartRings.style.transform="rotate("+((1-reveal)*10).toFixed(2)+"deg)";
-    chartLights.style.opacity=String(.17+.83*reveal);
+    const release=easeInOut(q,.745,.84);
+    chartRings.style.transform="rotate("+((1-reveal)*10-release*12).toFixed(2)+"deg)";
+    chartRings.parentNode.style.setProperty("--engraving",1-release);
+    chartLights.style.opacity=departed?"0":String(.17+.83*reveal);
   }
   // Source-pixel registration on the 1300 × 1950 workshop plate.
   // The corners follow the actual sheet held by the two painted figures.
@@ -292,6 +297,9 @@
     if(gild<1)for(const [layer,start,finish] of gildingFields)layer.style.opacity=1-easeInOut(gild,start,finish);
     handles.scaffold.style.setProperty("--gilder-ink",1-easeInOut(gild,.16,.49));
     handles.scaffold.style.setProperty("--mallet-ink",1-easeInOut(gild,.40,.70));
+    // Keep the lifted block visible but let it pass into shade behind the type.
+    const shadeFrom=mix(.199,.283,between(viewW/viewH,1.36,1.55));
+    nodes.work.style.setProperty("--shade",easeInOut(p,shadeFrom,shadeFrom+.013)*(1-easeInOut(p,.319,.327)));
     transform(handles.scaffold,mx*2,pose.y);
     transform(camera,pose.tx,pose.ty,pose.zoom);
     const grasp=pose.grasp;
@@ -435,6 +443,9 @@
     passageCloud.style.visibility=drift>0?"visible":"hidden";
     transform(passageCloud,viewW*(.72-.86*drift),viewH*(.63-.78*drift),.64+drift*3.4,-8*drift);
     transform(faqTitle,0,-viewH*.38*drift,1+drift*.09);
+    faqTitle.style.opacity=easeInOut(q,.079,.145);
+    faqControls.style.opacity=easeInOut(q,.144,.187);
+    faqControls.inert=q<.155;
     faqControls.style.visibility=q>.82?"hidden":"visible";
     transform(handles["canopy-left"],-viewW*(.015*q+.23*drift)+mx*8,-q*viewH*.045+my*5,1.02+.13*q);
     transform(handles["canopy-right"],viewW*(.015*q+.23*drift)-mx*8,-q*viewH*.055-my*5,1.04+.09*q);
@@ -446,7 +457,7 @@
       card.style.zIndex=String(15-Math.round(distance*5));
       if(card.style.visibility==="hidden") return;
       const vanish=smooth(between(q,.77,.83));
-      card.style.opacity=String(1-vanish);
+      card.style.opacity=String((1-vanish)*easeInOut(q,.107,.173));
       transform(card,d*viewW*(wide?.23:.74),distance*viewH*.044-vanish*viewH*.34,1-.25*Math.min(distance,1.5),d*1.4);
     });
     cardCount.textContent=String(lastQuestion+1).padStart(2,"0")+" / 05";
@@ -465,8 +476,8 @@
       case 1: puppets.graft(q);break;
       case 4: if(onUpperScaffold(progress))puppets.workshop(q,seconds);break;
       case 5: puppets.miniature(q,seconds,easeInOut(progress,.405,.418));break;
-      case 6: puppets.prune(q);break;
-      case 7: puppets.canopy(q,seconds);break;
+      case 6: puppets.prune(q,progress>=intervals[7][0]);break;
+      case 7: puppets.canopy(q,seconds,progress<intervals[6][1]);break;
       case 8: puppets.pointStars(q,seconds);break;
       case 9:
         puppets.tend(q,seconds);
@@ -631,6 +642,7 @@
       case 5:renderDrawing(p);break;
       case 6: {
         transform(handles.pruning,x*10+w*(1-q)*.022,y*5,1+.055*q);
+        fitCopy.style.opacity=1-easeInOut(p,.58,.59);
         break;}
       case 7:renderCards(p,q);break;
       case 8:
@@ -639,25 +651,20 @@
           transform(arrivingCloud,-viewW*(.12+1.7*flight),-viewH*(.15+.58*flight),4.04+flight*.75,-8-9*flight);
         }
         transform(handles.astronomer,x*2,(1-easeInOut(q,.03,.46))*h*.024+y*2);
-        {const arrival=1-easeInOut(q,.13,.46),exit=easeInOut(q,.73,.98);
+        {const arrival=1-easeInOut(q,.13,.46),exit=easeInOut(q,.73,w<=720?.894:.953);
           transform(inquiry,arrival*.018*w,(arrival*.032-exit*.06)*h,1-arrival*.015,-arrival*1.2);
           inquiry.style.opacity=String((1-arrival)*(1-exit));
           applicationCopy.style.opacity=String((1-arrival)*(1-exit));
           inquiry.inert=arrival>.56||exit>.45;
         }
-        drawStars(q);break;
+        drawStars(q,p>=intervals[9][0]);break;
       case 9: {
         const t=1-smooth(between(q,.02,.60));
         transform(handles["gardener-left"],-t*w*.20+x*6,y*3,1+.018*q);
         transform(handles["gardener-right"],t*w*.20-x*6,-y*3,1+.018*q);
         handles.sapling.style.transform=`translate3d(calc(-50% + ${x*3}px),${t*h*.12}px,0) scale(${1-.11*t})`;
         transform(skyCloud,-t*w*.32-x*7,-y*4-t*h*.18,1.03+t*2.7);
-        const textIn=easeInOut(q,.29,.55);
-        endFrame.style.opacity=String(textIn);
-        fruitNodes.forEach((fruit,j)=>{
-          const swell=easeInOut(q,.22+j*.063,.55+j*.064);
-          fruit.style.transform=`scale(${swell}) rotate(${(1-swell)*17}deg)`;
-        });
+        finale.pose(q,w,h);
         break;
       }
     }
@@ -692,7 +699,9 @@
     section.style.maskImage=radial?'url("assets/art/dust-round.png")':'url("assets/art/dust-rise.png")';
     const travel=smooth(t);
     if(radial){
-      const cx=.73*viewW,cy=.49*viewH;
+      // Let the orchard descend from the crown. Opening over the gardener
+      // would punch a hole in her face before the branches reached the cut.
+      const cx=(i===7?.975:.73)*viewW,cy=(i===7?.015:.49)*viewH;
       const diameter=Math.max(1,2.5*Math.hypot(cx,viewH-cy)*travel);
       section.style.maskSize=`${diameter}px ${diameter}px`;
       section.style.maskPosition=`${cx-diameter/2}px ${cy-diameter/2}px`;
@@ -795,6 +804,7 @@
       for(const el of [section,...$$("[style]",section)]) if(!el.closest(".cover-actor"))el.removeAttribute("style");
     }
     for(const el of [...articles,...cards])el.inert=false;
+    faqControls.inert=false;
     inquiry.inert=false;
     for(const [name,el] of Object.entries(rigs))el.style.setProperty("--ratio",artData.ratio[name]);
     fruitNodes.forEach((img,i)=>{
