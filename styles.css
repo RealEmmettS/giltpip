@@ -153,6 +153,11 @@ span.puppet-stage>.puppet-picture,span.puppet-stage>.puppet-poster{position:abso
 .model-copy{left:var(--in);bottom:calc(100% - var(--caption) + 5.5svh)}
 .model-copy h2,.terms-copy h2,.apply-copy h2{font-size:clamp(52px,min(6.6vw,12svh),126px);line-height:.99;letter-spacing:-.045em}
 .graft{width:75%;height:auto;right:-4%;top:8%;transform-origin:right center}
+@media(min-width:721px) and (aspect-ratio > 6/5){
+  /* Let the sawn end recede into the orchard behind the title. Keep the
+     upper leaves and the hands tying the graft at full opacity. */
+  .graft .branch{mask-image:linear-gradient(to right,transparent 11%,#000 23%),linear-gradient(to bottom,#000 36%,transparent 54%)}
+}
 .picking,.bearing-bough{height:90%;bottom:-12%;left:47%;transform-origin:55% 95%}
 .bearing-bough{width:auto;aspect-ratio:707/1770;overflow:visible}
 .near-leaves{height:105%;width:auto;left:-20%;top:-31%}
