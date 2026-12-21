@@ -9,3 +9,9 @@ For changes to artwork, motion, layout, transitions or navigation, use the [Gilt
 When creating or editing images for Giltpip, follow the [Nano Banana skill](.agents/skills/nano-banana/SKILL.md). Its scripts and reference guides are bundled alongside it. Run `python .agents/skills/nano-banana/scripts/nb.py` from the repository root to use the image helper.
 
 For live image requests, use the contributor’s own Gemini credentials. If a key is needed, ask them to set `GEMINI_API_KEY` or `GOOGLE_API_KEY` in their environment. Keep key values out of chat and Git. To check a generation request without credentials or an API charge, add `--dry-run`.
+
+## Task management system
+
+Use [SHAUGHV Tasks](https://github.com/RealEmmettS/shaughv-tasks/blob/main/AGENT-QUICKSTART.md) for repository work. Run `node .tasks/setup.mjs` to start or update the board. Run commands from your own checkout so linked worktrees share the board and report the correct branch.
+
+Read `.tasks/CLAUDE.md` for shared context. Use `node .tasks/board-server.mjs agent brief` to find the relevant task in `.tasks/TASKS.md` and `brief ID` for its notes in `.tasks/tasks/<id>.md`. Reuse a matching task or create one. Use `checkin` for significant progress and `finish ID --by NAME --text "RESULT"` after verification. Leave decisions in Review. Keep all tracked notes suitable for a public repository.
