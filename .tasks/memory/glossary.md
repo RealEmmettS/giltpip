@@ -1,0 +1,7 @@
+# Glossary
+
+## Terms
+
+## People
+
+## Projects
