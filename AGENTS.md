@@ -12,6 +12,8 @@ For live image requests, use the contributor’s own Gemini credentials. If a ke
 
 ## Task management system
 
+Write task descriptions, comments, results and local check-ins and checkouts in plain English. Use `agent evidence` for technical details. Comment on discoveries, setbacks and fixes. Finish with the problem, how you investigated, the solution, what changed and what passed. Before a requested commit, use `node .tasks/board-server.mjs agent handoff [ID]` and include related tracked records and archives. Leave unfinished tasks open with the next step.
+
 Use [SHAUGHV Tasks](https://github.com/RealEmmettS/shaughv-tasks/blob/main/AGENT-QUICKSTART.md) for repository work. Run `node .tasks/setup.mjs` to start or update the board. Run commands from your own checkout so linked worktrees share the board and report the correct branch.
 
 Read `.tasks/CLAUDE.md` for shared context. Use `node .tasks/board-server.mjs agent brief` to find the relevant task in `.tasks/TASKS.md` and `brief ID` for its notes in `.tasks/tasks/<id>.md`. Reuse a matching task or create one. Use `checkin` for significant progress and `finish ID --by NAME --text "RESULT"` after verification. Leave decisions in Review. Keep all tracked notes suitable for a public repository.
