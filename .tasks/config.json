@@ -4,7 +4,7 @@
   "hooks": "shared",
   "boardTitle": "Giltpip",
   "createdAt": "2026-12-21",
-  "pluginVersion": "1.10.0",
+  "pluginVersion": "1.11.1",
   "hosts": {
     "codex": {
       "hooks": "enabled",
